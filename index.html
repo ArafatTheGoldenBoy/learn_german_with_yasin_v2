@@ -21,8 +21,21 @@
     font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   .wrap{max-width:760px;margin:0 auto}
+
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
   h1{font-size:1.9rem;margin:0 0 .35rem;letter-spacing:-.02em}
   .sub{color:var(--muted);margin:0 0 2.25rem}
+
+  .lang{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .lang button{
+    font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.03em;
+    padding:.4rem .75rem;border:0;background:var(--card);color:var(--muted);
+    cursor:pointer;transition:background .15s,color .15s;
+  }
+  .lang button + button{border-left:1px solid var(--line)}
+  .lang button:hover{color:var(--fg)}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
   a.card{
     display:block;padding:1rem 1.15rem;margin-bottom:.7rem;background:var(--card);
     border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;
@@ -32,6 +45,7 @@
   a.card.primary{border-left:4px solid var(--accent)}
   .name{font-weight:600}
   .desc{color:var(--muted);font-size:.92rem;margin-top:.15rem}
+
   .note{
     margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
     color:var(--muted);font-size:.88rem;
@@ -41,45 +55,103 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Deutsch — Rektion</h1>
-  <p class="sub">Sieben eigenständige Seiten. Keine Installation, kein Internet nötig.</p>
+
+  <div class="top">
+    <div>
+      <h1>Deutsch — Rektion</h1>
+      <p class="sub"
+         data-de="Sieben eigenständige Seiten. Keine Installation, kein Internet nötig."
+         data-en="Seven self-contained pages. No installation, no internet required."></p>
+    </div>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 
   <a class="card primary" href="Rektion.html">
     <div class="name">Rektion</div>
-    <div class="desc">Das ist die App. 18 Drill-Modi, 5-Fächer-Leitner.</div>
+    <div class="desc"
+         data-de="Das ist die App. 18 Drill-Modi, 5-Fächer-Leitner."
+         data-en="This is the app. 18 drill modes, 5-box Leitner schedule."></div>
   </a>
   <a class="card primary" href="Telefon.html">
     <div class="name">Telefon</div>
-    <div class="desc">Bewerbungsanruf am Telefon. Sechs Ansichten, Tasten 1–6.</div>
+    <div class="desc"
+         data-de="Bewerbungsanruf am Telefon. Sechs Ansichten, Tasten 1–6."
+         data-en="Job-application phone calls. Six views, keys 1–6."></div>
   </a>
   <a class="card" href="Grammatik.html">
     <div class="name">Grammatik</div>
-    <div class="desc">Referenz, 14 Abschnitte, zum Drucken.</div>
+    <div class="desc"
+         data-de="Referenz, 14 Abschnitte, zum Drucken."
+         data-en="Grammar reference, 14 sections, formatted for printing."></div>
   </a>
   <a class="card" href="Lernkarten.html">
     <div class="name">Lernkarten</div>
-    <div class="desc">Zum Ausschneiden. Strg+P, Duplex, lange Kante spiegeln.</div>
+    <div class="desc"
+         data-de="Zum Ausschneiden. Strg+P, Duplex, lange Kante spiegeln."
+         data-en="Cut-out flashcards. Ctrl+P, duplex, flip on long edge."></div>
   </a>
   <a class="card" href="Telefon-Phrasebuch.html">
     <div class="name">Telefon-Phrasebuch</div>
-    <div class="desc">Alle 413 Telefonsätze zum Ausdrucken (DE / EN / BN).</div>
+    <div class="desc"
+         data-de="Alle 413 Telefonsätze zum Ausdrucken (DE / EN / BN)."
+         data-en="All 413 phone sentences, printable (DE / EN / BN)."></div>
   </a>
   <a class="card" href="Telefon-Notfallkarte.html">
     <div class="name">Telefon-Notfallkarte</div>
-    <div class="desc">Eine Seite zum Ausdrucken, neben das Telefon legen.</div>
+    <div class="desc"
+         data-de="Eine Seite zum Ausdrucken, neben das Telefon legen."
+         data-en="One page to print and keep next to the phone."></div>
   </a>
   <a class="card" href="Bericht.html">
     <div class="name">Bericht</div>
-    <div class="desc">Fortschrittsbericht zum Drucken.</div>
+    <div class="desc"
+         data-de="Fortschrittsbericht zum Drucken."
+         data-en="Printable progress report."></div>
   </a>
 
-  <p class="note">
-    Der Fortschritt liegt im <strong>localStorage des Browsers</strong>, nicht in der
-    Datei. Immer denselben Browser benutzen, und regelmäßig
-    <strong>Fortschritt → Sicherung → Export JSON</strong>.
-    Offline nutzen: <a href="https://github.com/ArafatTheGoldenBoy/learn_german_with_yasin_v2">Ordner herunterladen</a>
-    und <code>Rektion.html</code> doppelklicken.
-  </p>
+  <p class="note"
+     data-de='Der Fortschritt liegt im <strong>localStorage des Browsers</strong>, nicht in der Datei. Immer denselben Browser benutzen, und regelmäßig <strong>Fortschritt&nbsp;→&nbsp;Sicherung&nbsp;→&nbsp;Export&nbsp;JSON</strong>. Offline nutzen: <a href="https://github.com/ArafatTheGoldenBoy/learn_german_with_yasin_v2">Ordner herunterladen</a> und <code>Rektion.html</code> doppelklicken.'
+     data-en='Progress lives in the <strong>browser&rsquo;s localStorage</strong>, not in the file. Always use the same browser, and export regularly via <strong>Progress&nbsp;→&nbsp;Backup&nbsp;→&nbsp;Export&nbsp;JSON</strong>. To use offline: <a href="https://github.com/ArafatTheGoldenBoy/learn_german_with_yasin_v2">download the folder</a> and double-click <code>Rektion.html</code>.'></p>
+
 </div>
+
+<script>
+(function () {
+  var KEY = 'rektion-index-lang';
+  var nodes = document.querySelectorAll('[data-de][data-en]');
+  var buttons = document.querySelectorAll('.lang button');
+
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].innerHTML = nodes[i].getAttribute('data-' + lang);
+    }
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].setAttribute('aria-pressed',
+        buttons[j].getAttribute('data-lang') === lang ? 'true' : 'false');
+    }
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var saved;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== 'de' && saved !== 'en') {
+    // No stored choice: follow the browser, but default to German.
+    saved = (navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de'
+          : (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en'
+          : 'de';
+  }
+  apply(saved);
+
+  for (var k = 0; k < buttons.length; k++) {
+    buttons[k].addEventListener('click', function () {
+      apply(this.getAttribute('data-lang'));
+    });
+  }
+})();
+</script>
 </body>
 </html>
