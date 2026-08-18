@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch — Rektion</title>
+<style>
+  :root{
+    --bg:#fbfaf8; --fg:#221f1c; --muted:#6b635b;
+    --line:#e2dcd4; --card:#fff; --accent:#b4552d;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#171513; --fg:#ece7e1; --muted:#a09689;
+      --line:#302b26; --card:#201d1a; --accent:#e0784a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:3rem 1.25rem 4rem; background:var(--bg); color:var(--fg);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:1.9rem;margin:0 0 .35rem;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 2.25rem}
+  a.card{
+    display:block;padding:1rem 1.15rem;margin-bottom:.7rem;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;
+    transition:border-color .15s, transform .15s;
+  }
+  a.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+  a.card.primary{border-left:4px solid var(--accent)}
+  .name{font-weight:600}
+  .desc{color:var(--muted);font-size:.92rem;margin-top:.15rem}
+  .note{
+    margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.88rem;
+  }
+  .note a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Deutsch — Rektion</h1>
+  <p class="sub">Sieben eigenständige Seiten. Keine Installation, kein Internet nötig.</p>
+
+  <a class="card primary" href="Rektion.html">
+    <div class="name">Rektion</div>
+    <div class="desc">Das ist die App. 18 Drill-Modi, 5-Fächer-Leitner.</div>
+  </a>
+  <a class="card primary" href="Telefon.html">
+    <div class="name">Telefon</div>
+    <div class="desc">Bewerbungsanruf am Telefon. Sechs Ansichten, Tasten 1–6.</div>
+  </a>
+  <a class="card" href="Grammatik.html">
+    <div class="name">Grammatik</div>
+    <div class="desc">Referenz, 14 Abschnitte, zum Drucken.</div>
+  </a>
+  <a class="card" href="Lernkarten.html">
+    <div class="name">Lernkarten</div>
+    <div class="desc">Zum Ausschneiden. Strg+P, Duplex, lange Kante spiegeln.</div>
+  </a>
+  <a class="card" href="Telefon-Phrasebuch.html">
+    <div class="name">Telefon-Phrasebuch</div>
+    <div class="desc">Alle 413 Telefonsätze zum Ausdrucken (DE / EN / BN).</div>
+  </a>
+  <a class="card" href="Telefon-Notfallkarte.html">
+    <div class="name">Telefon-Notfallkarte</div>
+    <div class="desc">Eine Seite zum Ausdrucken, neben das Telefon legen.</div>
+  </a>
+  <a class="card" href="Bericht.html">
+    <div class="name">Bericht</div>
+    <div class="desc">Fortschrittsbericht zum Drucken.</div>
+  </a>
+
+  <p class="note">
+    Der Fortschritt liegt im <strong>localStorage des Browsers</strong>, nicht in der
+    Datei. Immer denselben Browser benutzen, und regelmäßig
+    <strong>Fortschritt → Sicherung → Export JSON</strong>.
+    Offline nutzen: <a href="https://github.com/ArafatTheGoldenBoy/learn_german_with_yasin_v2">Ordner herunterladen</a>
+    und <code>Rektion.html</code> doppelklicken.
+  </p>
+</div>
+</body>
+</html>
