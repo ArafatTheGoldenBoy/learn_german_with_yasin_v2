@@ -1,0 +1,101 @@
+DEUTSCH — REKTION
+=================
+
+Sieben Dateien, keine Installation, kein Internet nötig.
+Alle müssen im selben Ordner bleiben, sonst funktionieren die Links.
+
+  Rektion.html                Doppelklick. Das ist die App.
+  Telefon.html                Bewerbungsanruf am Telefon (neu)
+  Grammatik.html              Grammatik-Referenz (14 Abschnitte, zum Drucken)
+  Lernkarten.html             Lernkarten zum Ausschneiden (Strg+P, Duplex, lange Kante spiegeln)
+  Bericht.html                Fortschrittsbericht zum Drucken
+  Telefon-Notfallkarte.html   Eine Seite zum Ausdrucken, neben das Telefon legen
+  Telefon-Phrasebuch.html     Alle 413 Telefonsätze zum Ausdrucken (DE / EN / BN)
+
+
+SO FÄNGST DU AN
+---------------
+1. Rektion.html doppelklicken. Sie öffnet sich im Browser.
+2. Oben links "Deutsch / English" wählen, wenn du die Oberfläche
+   auf Englisch willst. EN / BN schalten die Glossen ein und aus.
+3. "Weiterlernen" startet den aktuellen Block (auf, 29 Verben).
+   Oder unter "Sitzung bauen" Modi mischen, Umfang und Tempo setzen.
+
+Tastatur: 1–8 wechseln die Ansicht, Zifferntasten antworten,
+1/2/3 bewerten (nochmal / ok / sicher), "/" springt in die Suche,
+Esc verlässt den Drill, Leertaste oder Enter geht weiter.
+
+
+TELEFON
+-------
+Telefon.html ist eigenständig — ein Klick unten links in Rektion.html,
+oder direkt doppelklicken. Sechs Ansichten, Tasten 1–6:
+
+  1 Anrufe       Elf Situationen Satz für Satz: Recruiter, Anfrage zur
+                 Anzeige, Telefoninterview (fachlich), Termin,
+                 Krankmeldung, Statusnachfrage, Agentur für Arbeit,
+                 Zeitarbeit, Mailbox, unbekannte Nummer, im Job.
+                 Grau = was du hörst. Terracotta = was du sagst.
+  2 Verstehen    Echtes Sprechtempo gegen Schriftdeutsch, 20 Dialektzeilen,
+                 Signalwörter, Zahlenfallen, Rangliste der 20 häufigsten
+                 Sätze — plus Hörtraining mit verdecktem Transkript.
+  3 Diktat       Satz hören, die fehlenden Wörter tippen, prüfen.
+  4 Simulator    Ein Screening-Anruf mit Verzweigungen. Du wählst jede
+                 Antwort und siehst sofort, was sie kostet.
+  5 Wortschatz   Rund 90 Begriffe (Telefon, Bewerbung, Vertrag, Software,
+                 Automotive), 22 Rektion-Verben, Buchstabiertafel.
+  6 Notfall      Die Rettungssätze. Auswendig lernen.
+
+Tempo links in der Leiste: sehr langsam / langsam / normal / schnell.
+Wenn ein Anrufer im Kopf zu schnell ist, erst hier langsam üben.
+
+Die beiden Druckdateien öffnen sich als Dokument: Strg+P (macOS: Cmd+P),
+"Als PDF speichern" oder direkt drucken.
+
+
+WICHTIG: DEIN FORTSCHRITT
+-------------------------
+Der Fortschritt liegt im localStorage DES BROWSERS, mit dem du die
+Datei öffnest — nicht in der Datei selbst.
+
+  * Immer denselben Browser benutzen.
+  * Die Datei nicht in einen anderen Ordner verschieben, nachdem du
+    angefangen hast (manche Browser binden den Speicher an den Pfad).
+  * Privates Fenster / Inkognito: der Fortschritt ist beim Schließen weg.
+  * Regelmäßig: Fortschritt → Sicherung → "Export JSON".
+    Das ist die einzige Sicherung. Import stellt sie wieder her.
+
+Rektion und Telefon speichern getrennt. Der Export in Rektion sichert
+den Drill-Fortschritt, nicht die Telefon-Markierungen.
+
+Zum Mitnehmen auf das Handy: den ganzen Ordner in eine Cloud legen
+und die Datei dort im Handy-Browser öffnen. Der Fortschritt läuft
+dann getrennt (anderer Browser = anderer Speicher).
+
+
+AUDIO
+-----
+Das ♪- bzw. ▶-Symbol spricht den Satz mit der deutschen Stimme deines
+Betriebssystems. Wenn nichts zu hören ist, fehlt eine deutsche Stimme:
+Windows → Einstellungen → Zeit und Sprache → Sprache → Deutsch hinzufügen.
+macOS → Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte.
+
+
+SCHRIFT FÜR BANGLA
+------------------
+Offline greift der Browser auf die Bangla-Schrift des Betriebssystems
+zurück. Die Sätze bleiben lesbar; nur das Schriftbild kann anders
+aussehen als online. Windows: Einstellungen → Apps → Optionale Features
+→ "Bengali Supplemental Fonts". Android, iOS und macOS haben sie schon.
+
+
+WAS DRIN IST
+------------
+1.923 Verben mit vollen Formen und 5.769 Beispielsätzen · 1.000 Adjektive ·
+223 Rektion-Verben · 1.011 Präfixverben aus 215 Basisverben ·
+301 Nomen-Verb-Verbindungen · 1.923 Wortfamilien · 202 Nomen ·
+100 Tiefenprofile · 80 Praxis-Aufgaben mit Lösungsschlüssel ·
+18 Drill-Modi · 5-Fächer-Leitner (1/3/7/14/30 Tage) ·
+413 Telefonsätze in 11 Anrufsituationen mit Bangla-Übersetzung.
+
+Nichts davon ist generiert. Alles kommt aus deinen eigenen Dateien.

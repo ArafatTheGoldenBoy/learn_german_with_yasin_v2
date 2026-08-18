@@ -1,0 +1,14 @@
+# Exported progress backups (Fortschritt -> Sicherung -> Export JSON)
+*-backup.json
+fortschritt*.json
+progress*.json
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp

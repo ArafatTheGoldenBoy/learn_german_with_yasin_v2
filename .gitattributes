@@ -1,0 +1,8 @@
+# The HTML files are single-file bundles with multi-megabyte lines.
+# Never rewrite their line endings, and do not try to diff them.
+*.html -text -diff
+
+# START HIER.txt is opened in Notepad on Windows.
+*.txt text eol=crlf
+
+*.md text eol=lf
