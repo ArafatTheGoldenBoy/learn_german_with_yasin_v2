@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+<title>Deutsch — Muster</title>
+<style>
+  :root{
+    --bg:#fbfaf8; --fg:#221f1c; --muted:#6b635b;
+    --line:#e2dcd4; --card:#fff; --accent:#b4552d;
+    --akk:#a8433b; --dat:#39618f; --gen:#6d4f9e; --ok:#2e7d4f; --bad:#a8433b;
+    --okbg:#edf5f0; --badbg:#f9ece9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171513; --fg:#ece7e1; --muted:#a09689;
+      --line:#302b26; --card:#201d1a; --accent:#e0784a;
+      --akk:#d0685f; --dat:#7aa7d9; --gen:#a888d4; --ok:#67b587; --bad:#d0685f;
+      --okbg:#1e2a24; --badbg:#2e211e;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--fg);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;
+    min-height:100vh; padding-bottom:calc(76px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent;
+  }
+  .bn{font-family:"Noto Sans Bengali",system-ui,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:16px clamp(1rem,4vw,1.25rem)}
+  header.app .wrap{padding-top:clamp(1.25rem,5vw,2rem);padding-bottom:.25rem;
+    display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  header.app h1{font-size:clamp(1.4rem,6vw,1.7rem);letter-spacing:-.02em;line-height:1.2}
+  header.app small{color:var(--muted);font-size:.85rem}
+  a.back{color:var(--muted);text-decoration:none;font-size:.85rem;white-space:nowrap}
+  a.back:hover{color:var(--accent)}
+  h2{font-size:1.05rem;font-weight:650;letter-spacing:-.01em;margin:22px 0 10px}
+  h2:first-child{margin-top:4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .schild{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:12px;padding:.95rem 2.2rem .95rem 1.1rem;margin-bottom:.6rem;position:relative}
+  .schild h3{font-weight:600;font-size:1.02rem;margin-bottom:2px}
+  .schild p{color:var(--muted);font-size:.88rem}
+  .schild .pfeil{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .schild:focus-visible,button:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .chip{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;
+    padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+  .chip.akk{background:var(--akk)} .chip.dat{background:var(--dat)}
+  .chip.gen{background:var(--gen)} .chip.neutral{background:var(--muted)}
+  .btn{font:inherit;font-size:.92rem;font-weight:600;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);border-radius:9px;padding:10px 16px;cursor:pointer;
+    touch-action:manipulation;transition:border-color .15s,background .15s}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ghost{color:var(--muted)}
+  .btn:active{transform:scale(.99)}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .opt{display:block;width:100%;text-align:left;font:inherit;font-size:1.02rem;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+  .opt.correct{border-color:var(--ok);background:var(--okbg);font-weight:600}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt:disabled{cursor:default}
+  .satz{font-size:1.25rem;line-height:1.55;margin:6px 0 4px}
+  .satz .luecke{border-bottom:3px solid var(--accent);padding:0 6px;font-weight:700;white-space:nowrap}
+  .extra{font-size:.88rem;color:var(--muted);margin-top:10px;line-height:1.55}
+  .tagline{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  .muster{border-top:1px solid var(--line);padding:10px 0;position:relative;padding-right:2.2rem}
+  .muster:first-of-type{border-top:0}
+  .muster .de{font-size:1rem;line-height:1.55}
+  .muster .de b{color:var(--accent)}
+  .muster .bn{font-size:.9rem;color:var(--muted);margin-top:2px}
+  .say{position:absolute;right:0;top:10px;background:none;border:1px solid var(--line);
+    color:var(--muted);border-radius:7px;font:inherit;font-size:.85rem;padding:2px 8px;cursor:pointer}
+  .say:hover{color:var(--accent);border-color:var(--accent)}
+  #feedback .say{position:static;margin-top:8px}
+  .bar{height:9px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .statrow{margin-bottom:14px}
+  .statrow .lbl{display:flex;justify-content:space-between;font-size:.85rem}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);
+    border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs .wrap{display:flex;padding:0;max-width:760px}
+  .tab{flex:1;font:inherit;background:none;border:0;cursor:pointer;padding:9px 2px 11px;
+    font-size:.64rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;
+    touch-action:manipulation}
+  .tab .ico{display:block;font-size:1.1rem;margin-bottom:2px}
+  .tab.active{color:var(--accent)}
+  .hidden{display:none}
+  .pill{font-size:.75rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+  .notice{font-size:.8rem;color:var(--muted);border-left:3px solid var(--accent);
+    padding:6px 10px;margin:10px 0;background:var(--card);border-radius:0 8px 8px 0}
+  .feed{font-weight:700;margin-top:4px}
+  .feed.ok{color:var(--ok)} .feed.no{color:var(--bad)}
+  textarea.io{width:100%;font-family:ui-monospace,monospace;font-size:.75rem;
+    border:1px solid var(--line);border-radius:8px;padding:8px;min-height:90px;
+    background:var(--card);color:var(--fg)}
+  @media (hover:hover) and (pointer:fine){
+    .schild:hover,.opt:hover:not(:disabled){border-color:var(--accent)}
+    .schild:hover{transform:translateY(-1px)}
+  }
+  @media (min-width:720px){
+    body{padding-bottom:0}
+    nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}
+    .satz{font-size:1.4rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="app"><div class="wrap">
+  <div>
+    <h1>Muster</h1>
+    <small>220 Satzmuster · 35 Blöcke · Drills · Verwechslungen</small>
+  </div>
+  <a class="back" href="index.html">← Übersicht</a>
+</div></header>
+
+<nav class="tabs" aria-label="Bereiche"><div class="wrap">
+  <button class="tab active" data-view="heute"><span class="ico">⌂</span>Heute</button>
+  <button class="tab" data-view="drill"><span class="ico">✎</span>Drill</button>
+  <button class="tab" data-view="bloecke"><span class="ico">▦</span>Blöcke</button>
+  <button class="tab" data-view="verwechs"><span class="ico">⇄</span>Verwechslung</button>
+  <button class="tab" data-view="fortschritt"><span class="ico">▤</span>Fortschritt</button>
+</div></nav>
+
+<main class="wrap" id="main"></main>
+
+<script>
+/* ================= DATA ================= */
+const CASE = {A:['akk','Akk.'],D:['dat','Dat.'],G:['gen','Gen.'],N:['neutral','—']};
+
+const BLOCKS = [
+ {id:'dativ', name:'Dativ-Verben', sub:'Ich helfe meinem Freund — Kasus vom Verb', kasus:'D'},
+ {id:'mir',   name:'Mir gefällt …', sub:'Person im Dativ, Sache ist Subjekt', kasus:'D'},
+ {id:'alltag',name:'Alltagsmuster', sub:'10 Gerüste für Hunderte Situationen', kasus:'N'},
+ {id:'meinung',name:'Meinung sagen', sub:'B1/B2-Gold für Diskussionen', kasus:'N'},
+ {id:'hoeflich',name:'Höflich bitten', sub:'Konjunktiv-Muster', kasus:'N'},
+ {id:'perfekt',name:'Perfekt-Klammer', sub:'haben/sein + Partizip am Ende', kasus:'N'},
+ {id:'komposita',name:'Komposita bauen', sub:'Der „Cheat": Wörter zusammensetzen', kasus:'N'},
+ {id:'konnekt',name:'Konnektoren', sub:'weil · obwohl · deshalb — sich erklären können', kasus:'N'},
+ {id:'reaktion',name:'Reaktionen', sub:'Das Gespräch am Leben halten', kasus:'N'},
+ {id:'vergleich',name:'Vergleichen', sub:'als · wie · je … desto', kasus:'N'},
+ {id:'zukunft',name:'Zukunft & Pläne', sub:'Präsens + Zeitwort, werden, gleich', kasus:'N'},
+ {id:'passiv',name:'Passiv', sub:'wird gemacht · wurde bezahlt · man kann', kasus:'N'},
+ {id:'relativ',name:'Relativsätze', sub:'der Mann, der … — Sätze verbinden', kasus:'N'},
+ {id:'wunsch',name:'Wünsche & Irreales', sub:'hätte · wäre · würde — Konjunktiv II', kasus:'N'},
+ {id:'wechsel',name:'Wechselpräpositionen', sub:'Wohin? → Akk. · Wo? → Dat. (anderes System als Rektion!)', kasus:'N'},
+ {id:'termine',name:'Zeit & Termine', sub:'am · um · im · seit — und Termine machen', kasus:'N'},
+ {id:'arbeit',name:'Arbeit & Büro', sub:'Sich melden, besprechen, klären', kasus:'N'},
+ {id:'probleme',name:'Probleme & Beschwerden', sub:'kaputt · umtauschen · Bis wann?', kasus:'N'},
+ {id:'intv0',name:'Interview: Termin & Einladung', sub:'Bestätigen, verschieben, Rückfragen zur Organisation', kasus:'N'},
+ {id:'intvS',name:'Interview: Ankunft & Small Talk', sub:'Empfang, Begrüßung, die ersten zwei Minuten', kasus:'N'},
+ {id:'intv1',name:'Interview: Sich vorstellen', sub:'Erfahrung, Stärken, Motivation', kasus:'N'},
+ {id:'intvP',name:'Interview: Projekte & Erfolge', sub:'Verantwortlich für, geleitet, verbessert um', kasus:'N'},
+ {id:'intvW',name:'Interview: Motivation & Wechsel', sub:'Warum wir? Warum weg vom alten Job?', kasus:'N'},
+ {id:'intvSW',name:'Interview: Stärken & Schwächen', sub:'Die klassische Frage souverän beantworten', kasus:'N'},
+ {id:'intvD',name:'Interview: Schwierige Fragen', sub:'Zeit gewinnen, Lücken erklären, Nichtwissen meistern', kasus:'N'},
+ {id:'intvG',name:'Interview: Gehalt & Bedingungen', sub:'Urlaub, Homeoffice, Probezeit, verhandeln', kasus:'N'},
+ {id:'intv2',name:'Interview: Fragen & Abschluss', sub:'Rückfragen, Gehalt, Verabschiedung', kasus:'N'},
+ {id:'intvN',name:'Interview: Nach dem Gespräch', sub:'Follow-up-Mail und Rückmeldung', kasus:'N'},
+ {id:'tel1',name:'Telefon: Anrufen & Melden', sub:'Hier spricht … · Es geht um …', kasus:'N'},
+ {id:'tel2',name:'Telefon: Verbinden & Warten', sub:'Ich verbinde Sie · nicht erreichbar', kasus:'N'},
+ {id:'tel3',name:'Telefon: Nachricht hinterlassen', sub:'ausrichten · zurückrufen · unter welcher Nummer', kasus:'N'},
+ {id:'tel4',name:'Telefon: Schlechte Verbindung', sub:'wiederholen · langsamer · buchstabieren', kasus:'N'},
+ {id:'tel5',name:'Telefon: Arzt & Termin', sub:'Termin vereinbaren, Versicherung, dringend', kasus:'N'},
+ {id:'tel6',name:'Telefon: Hotline & Behörde', sub:'Warteschleife, Kundennummer, kündigen', kasus:'N'},
+ {id:'tel7',name:'Telefon: Gespräch beenden', sub:'Auf Wiederhören! (nicht Wiedersehen)', kasus:'N'},
+];
+
+/* Patterns for browsing: [block, german (with <b>), bangla] */
+const PATTERNS = [
+ ['dativ','Ich helfe <b>meinem</b> Freund.','আমি আমার বন্ধুকে সাহায্য করি।'],
+ ['dativ','Ich danke <b>meiner</b> Lehrerin.','আমি আমার শিক্ষিকাকে ধন্যবাদ জানাই।'],
+ ['dativ','Ich glaube <b>dir</b> nicht.','আমি তোমাকে বিশ্বাস করি না।'],
+ ['dativ','Ich antworte <b>dem</b> Kunden morgen.','আমি আগামীকাল গ্রাহককে উত্তর দেব।'],
+ ['dativ','Das Auto gehört <b>meinem</b> Bruder.','গাড়িটা আমার ভাইয়ের।'],
+ ['dativ','Ich gratuliere <b>dir</b> zum Geburtstag.','জন্মদিনে তোমাকে অভিনন্দন জানাই।'],
+ ['dativ','Folgen Sie <b>mir</b> bitte.','দয়া করে আমাকে অনুসরণ করুন।'],
+ ['dativ','Das Handy fehlt <b>mir</b> sehr.','মোবাইলটার অভাব আমি খুব অনুভব করছি।'],
+ ['mir','<b>Mir</b> gefällt diese Stadt.','এই শহরটা আমার ভালো লাগে।'],
+ ['mir','<b>Mir</b> schmeckt das Essen hier.','এখানকার খাবার আমার মুখে ভালো লাগে।'],
+ ['mir','<b>Mir</b> tut der Kopf weh.','আমার মাথা ব্যথা করছে।'],
+ ['mir','<b>Mir</b> ist kalt.','আমার ঠান্ডা লাগছে।'],
+ ['mir','<b>Mir</b> ist es egal.','আমার কিছু যায় আসে না।'],
+ ['mir','<b>Mir</b> fällt nichts ein.','আমার মাথায় কিছু আসছে না।'],
+ ['alltag','Ich <b>hätte gern</b> einen Kaffee.','আমি এক কাপ কফি নিতে চাই।'],
+ ['alltag','<b>Es gibt</b> hier viele Restaurants.','এখানে অনেক রেস্তোরাঁ আছে।'],
+ ['alltag','Ich <b>muss noch</b> einkaufen.','আমাকে এখনো কেনাকাটা করতে হবে।'],
+ ['alltag','<b>Kannst du mir</b> kurz helfen?','তুমি কি আমাকে একটু সাহায্য করতে পারো?'],
+ ['alltag','Ich bin gerade <b>dabei</b>, Deutsch <b>zu</b> lernen.','আমি এখন জার্মান শিখছি।'],
+ ['alltag','Ich habe keine <b>Lust auf</b> Meetings.','মিটিংয়ে আমার কোনো আগ্রহ নেই।'],
+ ['alltag','Ich <b>freue mich auf</b> das Wochenende.','আমি সাপ্তাহিক ছুটির অপেক্ষায় আছি।'],
+ ['alltag','<b>Wie wäre es mit</b> Pizza?','পিৎজা হলে কেমন হয়?'],
+ ['alltag','<b>Es kommt darauf an</b>, ob es regnet.','এটা নির্ভর করছে বৃষ্টি হবে কি না তার ওপর।'],
+ ['alltag','Ich <b>habe vor</b>, nach Berlin <b>zu</b> fahren.','আমার বার্লিন যাওয়ার পরিকল্পনা আছে।'],
+ ['meinung','Ich <b>finde, dass</b> das eine gute Idee ist.','আমার মনে হয় এটা একটা ভালো আইডিয়া।'],
+ ['meinung','<b>Meiner Meinung nach</b> ist das zu teuer.','আমার মতে এটা খুব দামি।'],
+ ['meinung','Ich bin der <b>Meinung, dass</b> wir warten sollten.','আমার মত হলো আমাদের অপেক্ষা করা উচিত।'],
+ ['meinung','Ich <b>halte das für</b> falsch.','আমি এটাকে ভুল বলে মনে করি।'],
+ ['meinung','<b>Einerseits</b> ist es teuer, <b>andererseits</b> sehr gut.','একদিকে এটা দামি, অন্যদিকে খুব ভালো।'],
+ ['meinung','Da bin ich nicht sicher, <b>ob</b> das stimmt.','এটা সত্যি কি না আমি নিশ্চিত নই।'],
+ ['hoeflich','<b>Könnten Sie mir sagen</b>, wo der Bahnhof ist?','আপনি কি বলতে পারবেন স্টেশনটা কোথায়?'],
+ ['hoeflich','<b>Wäre es möglich</b>, den Termin <b>zu</b> verschieben?','অ্যাপয়েন্টমেন্টটা পেছানো কি সম্ভব হবে?'],
+ ['hoeflich','<b>Würden Sie bitte</b> das Fenster öffnen?','দয়া করে জানালাটা খুলবেন কি?'],
+ ['hoeflich','<b>Dürfte ich kurz</b> etwas fragen?','আমি কি একটু কিছু জিজ্ঞেস করতে পারি?'],
+ ['hoeflich','Ich <b>wollte fragen, ob</b> der Termin noch steht.','অ্যাপয়েন্টমেন্টটা এখনো ঠিক আছে কি না জিজ্ঞেস করতে চাইছিলাম।'],
+ ['perfekt','Ich habe gestern lange <b>gearbeitet</b>.','আমি গতকাল অনেকক্ষণ কাজ করেছি।'],
+ ['perfekt','Ich <b>bin</b> um acht Uhr <b>aufgestanden</b>.','আমি আটটায় ঘুম থেকে উঠেছি।'],
+ ['perfekt','Wir <b>sind</b> nach Dresden <b>gefahren</b>.','আমরা ড্রেসডেনে গিয়েছিলাম।'],
+ ['perfekt','Ich habe das leider <b>vergessen</b>.','দুঃখিত, আমি এটা ভুলে গেছি।'],
+ ['perfekt','Das habe ich nicht <b>verstanden</b>.','এটা আমি বুঝিনি।'],
+ ['komposita','der Geburtstag + das Geschenk → <b>das</b> Geburtstags<b>geschenk</b>','জন্মদিনের উপহার'],
+ ['komposita','die Hand + der Schuh → <b>der</b> Handschuh','দস্তানা'],
+ ['komposita','die Arbeit + der Platz → der Arbeit<b>s</b>platz','কর্মস্থল'],
+ ['komposita','die Woche + das Ende → <b>das</b> Woche<b>n</b>ende','সাপ্তাহিক ছুটি'],
+ ['komposita','krank + das Haus → <b>das</b> Krankenhaus','হাসপাতাল'],
+ ['komposita','der Zug + die Verspätung → <b>die</b> Zugverspätung','ট্রেনের বিলম্ব'],
+ ['konnekt','Ich lerne Deutsch, <b>weil</b> ich hier arbeite. <i>(Verb ans Ende!)</i>','আমি জার্মান শিখছি কারণ আমি এখানে কাজ করি।'],
+ ['konnekt','<b>Obwohl</b> es regnet, gehen wir spazieren.','যদিও বৃষ্টি হচ্ছে, আমরা হাঁটতে যাচ্ছি।'],
+ ['konnekt','Es ist teuer, <b>deshalb</b> kaufe ich es nicht. <i>(danach Verb an Pos. 1!)</i>','এটা দামি, তাই আমি কিনছি না।'],
+ ['konnekt','Es regnet, <b>trotzdem</b> gehen wir raus.','বৃষ্টি হচ্ছে, তবুও আমরা বাইরে যাচ্ছি।'],
+ ['konnekt','<b>Wenn</b> ich Zeit habe, rufe ich dich an.','সময় পেলে আমি তোমাকে ফোন করব।'],
+ ['konnekt','<b>Als</b> ich klein war, habe ich in Dhaka gewohnt. <i>(als = einmalig, Vergangenheit)</i>','ছোটবেলায় আমি ঢাকায় থাকতাম।'],
+ ['konnekt','Ich lerne Deutsch, <b>um</b> besser <b>zu</b> arbeiten.','ভালোভাবে কাজ করার জন্য আমি জার্মান শিখছি।'],
+ ['konnekt','Ich weiß nicht, <b>warum</b> das nicht funktioniert.','কেন এটা কাজ করছে না আমি জানি না।'],
+ ['reaktion','<b>Echt?</b> / <b>Wirklich?</b>','সত্যি? (অবাক হলে)'],
+ ['reaktion','<b>Stimmt.</b> / Das stimmt.','ঠিক বলেছ।'],
+ ['reaktion','<b>Genau!</b>','একদম! / ঠিক তাই!'],
+ ['reaktion','<b>Ach so!</b>','ও আচ্ছা! (এখন বুঝলাম)'],
+ ['reaktion','<b>Keine Ahnung.</b>','কোনো ধারণা নেই।'],
+ ['reaktion','<b>Das kommt darauf an.</b>','এটা নির্ভর করছে।'],
+ ['reaktion','<b>Das macht nichts.</b>','কিছু হয়নি, সমস্যা নেই।'],
+ ['reaktion','<b>Wie bitte?</b> Können Sie das wiederholen?','কী বললেন? আবার বলবেন কি?'],
+ ['reaktion','<b>Moment mal</b>, ich überlege kurz.','এক মিনিট, একটু ভেবে নিই।'],
+ ['vergleich','Der Zug ist schneller <b>als</b> das Auto.','ট্রেন গাড়ির চেয়ে দ্রুত।'],
+ ['vergleich','Chemnitz ist nicht so groß <b>wie</b> Berlin.','কেমনিৎস বার্লিনের মতো বড় নয়।'],
+ ['vergleich','<b>Je</b> mehr ich übe, <b>desto</b> besser spreche ich.','যত বেশি অনুশীলন করি, তত ভালো বলি।'],
+ ['vergleich','Es wird <b>immer kälter</b>.','দিন দিন আরও ঠান্ডা হচ্ছে।'],
+ ['vergleich','<b>Am liebsten</b> trinke ich Tee.','আমি চা-ই সবচেয়ে পছন্দ করি।'],
+ ['vergleich','Das ist <b>das Beste, was</b> ich je gegessen habe.','এটা আমার এ পর্যন্ত খাওয়া সেরা জিনিস।'],
+ ['zukunft','<b>Morgen fahre ich</b> nach Berlin. <i>(Präsens + Zeitwort — die häufigste Zukunftsform!)</i>','আগামীকাল আমি বার্লিন যাচ্ছি।'],
+ ['zukunft','Ich <b>werde</b> nächstes Jahr B2 machen.','আমি আগামী বছর B2 করব।'],
+ ['zukunft','Ich bin <b>gleich</b> fertig.','আমি এক্ষুনি শেষ করছি।'],
+ ['zukunft','Ich <b>wollte gerade</b> gehen.','আমি এইমাত্র যেতে যাচ্ছিলাম।'],
+ ['zukunft','<b>Mal sehen</b>, was passiert.','দেখা যাক কী হয়।'],
+ ['zukunft','Es <b>wird bestimmt</b> regnen. <i>(werden = auch Vermutung)</i>','নিশ্চয়ই বৃষ্টি হবে।'],
+ ['passiv','Das Haus <b>wird</b> gerade <b>renoviert</b>.','বাড়িটা এখন সংস্কার করা হচ্ছে।'],
+ ['passiv','Die Rechnung <b>wurde</b> schon <b>bezahlt</b>.','বিলটা ইতিমধ্যে পরিশোধ করা হয়েছে।'],
+ ['passiv','Hier <b>wird</b> Deutsch <b>gesprochen</b>.','এখানে জার্মান বলা হয়।'],
+ ['passiv','Das <b>muss</b> noch <b>gemacht werden</b>.','এটা এখনো করতে হবে।'],
+ ['passiv','<b>Man kann</b> das online bestellen. <i>(die gesprochene Alternative zum Passiv)</i>','এটা অনলাইনে অর্ডার করা যায়।'],
+ ['passiv','Das Formular <b>ist</b> schon <b>ausgefüllt</b>. <i>(Zustand: fertig!)</i>','ফর্মটা পূরণ করা আছে।'],
+ ['relativ','Der Kollege, <b>der</b> neben mir sitzt, kommt aus Indien.','আমার পাশে যে সহকর্মী বসে, সে ভারত থেকে এসেছে।'],
+ ['relativ','Das Buch, <b>das</b> ich gerade lese, ist spannend.','যে বইটা এখন পড়ছি, সেটা দারুণ।'],
+ ['relativ','Der Film, <b>den</b> du empfohlen hast, war super. <i>(Akk. im Nebensatz!)</i>','তুমি যে সিনেমাটা সাজেস্ট করেছিলে, সেটা দারুণ ছিল।'],
+ ['relativ','Die Stadt, <b>in der</b> ich wohne, ist ruhig.','যে শহরে আমি থাকি, সেটা শান্ত।'],
+ ['relativ','Alles, <b>was</b> ich brauche, ist Zeit.','আমার যা দরকার, তা হলো সময়।'],
+ ['wunsch','<b>Wenn</b> ich Zeit <b>hätte</b>, <b>würde</b> ich mehr lesen.','সময় থাকলে আমি আরও পড়তাম।'],
+ ['wunsch','<b>Ich wünschte</b>, es <b>wäre</b> schon Freitag.','ইশ, শুক্রবার হয়ে যেত!'],
+ ['wunsch','<b>An deiner Stelle würde ich</b> warten.','তোমার জায়গায় হলে আমি অপেক্ষা করতাম।'],
+ ['wunsch','Ich <b>hätte fast</b> den Bus verpasst.','আমি প্রায় বাসটা মিস করেই ফেলেছিলাম।'],
+ ['wunsch','<b>Das wäre schön!</b>','তাহলে তো দারুণ হতো!'],
+ ['wunsch','<b>Hättest du</b> morgen Zeit? <i>(weicher als „Hast du")</i>','কাল তোমার সময় হবে কি?'],
+ ['wechsel','Ich lege das Handy <b>auf den</b> Tisch. <i>(Wohin? → Akk.)</i>','আমি মোবাইলটা টেবিলের ওপর রাখছি।'],
+ ['wechsel','Das Handy liegt <b>auf dem</b> Tisch. <i>(Wo? → Dat.)</i>','মোবাইলটা টেবিলের ওপর আছে।'],
+ ['wechsel','Ich gehe <b>in die</b> Küche.','আমি রান্নাঘরে যাচ্ছি।'],
+ ['wechsel','Ich bin <b>in der</b> Küche.','আমি রান্নাঘরে আছি।'],
+ ['wechsel','Wir fahren <b>ans</b> Meer. <i>(an + das)</i>','আমরা সমুদ্রে যাচ্ছি।'],
+ ['wechsel','Das Bild hängt <b>an der</b> Wand.','ছবিটা দেয়ালে ঝুলছে।'],
+ ['termine','Ich hätte gern <b>einen Termin</b>.','আমি একটা অ্যাপয়েন্টমেন্ট নিতে চাই।'],
+ ['termine','<b>Passt es Ihnen am</b> Montag <b>um</b> 10 Uhr?','সোমবার সকাল ১০টায় আপনার সুবিধা হবে কি?'],
+ ['termine','Ich muss den Termin leider <b>verschieben</b>.','দুঃখিত, অ্যাপয়েন্টমেন্টটা পেছাতে হবে।'],
+ ['termine','<b>Am</b> Wochenende habe ich Zeit. <i>(am Tag · um Uhrzeit · im Monat)</i>','সাপ্তাহিক ছুটিতে আমার সময় আছে।'],
+ ['termine','Es <b>dauert</b> ungefähr eine Stunde.','প্রায় এক ঘণ্টা লাগবে।'],
+ ['termine','Ich bin <b>seit</b> zwei Jahren in Deutschland. <i>(seit + Präsens!)</i>','আমি দুই বছর ধরে জার্মানিতে আছি।'],
+ ['arbeit','Ich <b>melde mich</b> morgen bei Ihnen.','আমি আগামীকাল আপনার সাথে যোগাযোগ করব।'],
+ ['arbeit','Können wir das kurz <b>besprechen</b>?','আমরা কি এটা নিয়ে একটু আলোচনা করতে পারি?'],
+ ['arbeit','Ich bin heute <b>im Homeoffice</b>.','আমি আজ বাসা থেকে কাজ করছি।'],
+ ['arbeit','Das <b>kläre ich bis</b> Freitag.','আমি শুক্রবারের মধ্যে এটা মিটিয়ে ফেলব।'],
+ ['arbeit','Ich bin gerade <b>in einem Meeting</b>.','আমি এখন মিটিংয়ে আছি।'],
+ ['arbeit','Vielen Dank <b>im Voraus</b>!','অগ্রিম ধন্যবাদ!'],
+ ['probleme','Das <b>funktioniert leider nicht</b>.','এটা দুঃখজনকভাবে কাজ করছে না।'],
+ ['probleme','Die Heizung ist <b>kaputt</b>.','হিটারটা নষ্ট।'],
+ ['probleme','Ich habe <b>ein Problem mit</b> der Heizung.','হিটার নিয়ে আমার সমস্যা হচ্ছে।'],
+ ['probleme','Ich möchte das gern <b>umtauschen</b>.','আমি এটা বদলাতে/ফেরত দিতে চাই।'],
+ ['probleme','Da ist etwas <b>schiefgelaufen</b>.','কিছু একটা ভুল হয়ে গেছে।'],
+ ['probleme','<b>Bis wann</b> können Sie das reparieren?','কবের মধ্যে ঠিক করতে পারবেন?'],
+ ['intv1','Ich arbeite <b>seit</b> drei Jahren <b>als</b> Softwareentwickler.','আমি তিন বছর ধরে সফটওয়্যার ডেভেলপার হিসেবে কাজ করছি।'],
+ ['intv1','Ich habe <b>Erfahrung mit</b> Python und React.','পাইথন ও রিয়্যাক্টে আমার অভিজ্ঞতা আছে।'],
+ ['intv1','Ich habe Informatik <b>studiert</b>.','আমি কম্পিউটার সায়েন্স পড়েছি।'],
+ ['intv1','<b>Zu meinen Aufgaben gehört</b> das Testen.','আমার দায়িত্বের মধ্যে আছে টেস্টিং।'],
+ ['intv1','Ich <b>interessiere mich für</b> diese Stelle, weil …','এই পদে আমার আগ্রহ কারণ …'],
+ ['intv1','<b>Meine Stärke ist, dass</b> ich schnell lerne.','আমার শক্তি হলো আমি দ্রুত শিখি।'],
+ ['intv1','Ich arbeite gern <b>im Team</b>.','আমি দলে কাজ করতে পছন্দ করি।'],
+ ['intv1','Ich bin <b>belastbar</b> und <b>zuverlässig</b>.','আমি চাপ সামলাতে পারি এবং নির্ভরযোগ্য।'],
+ ['intv2','Vielen Dank für die <b>Einladung zum</b> Gespräch.','সাক্ষাৎকারে ডাকার জন্য ধন্যবাদ।'],
+ ['intv2','Ich habe mich <b>bei Ihnen beworben</b>, weil …','আপনাদের এখানে আবেদন করেছি কারণ …'],
+ ['intv2','<b>Könnten Sie mehr über</b> das Team <b>erzählen</b>?','টিম সম্পর্কে আরও কিছু বলবেন কি?'],
+ ['intv2','<b>Wie sieht</b> ein typischer Arbeitstag <b>aus</b>?','একটা সাধারণ কর্মদিবস কেমন হয়?'],
+ ['intv2','<b>Meine Gehaltsvorstellung liegt bei</b> … Euro.','আমার প্রত্যাশিত বেতন … ইউরো।'],
+ ['intv2','Ich <b>könnte ab</b> März <b>anfangen</b>.','আমি মার্চ থেকে শুরু করতে পারব।'],
+ ['intv2','Ich <b>freue mich auf</b> Ihre Rückmeldung.','আপনাদের উত্তরের অপেক্ষায় থাকব।'],
+ ['intv0','Vielen Dank für Ihre <b>Rückmeldung</b>.','আপনার উত্তরের জন্য ধন্যবাদ।'],
+ ['intv0','Der Termin am Dienstag <b>passt mir</b> gut.','মঙ্গলবারের সময়টা আমার জন্য ঠিক আছে।'],
+ ['intv0','Könnten wir das Gespräch <b>auf</b> Donnerstag <b>verschieben</b>?','ইন্টারভিউটা বৃহস্পতিবারে নেওয়া যাবে কি?'],
+ ['intv0','<b>Findet</b> das Gespräch online oder vor Ort <b>statt</b>?','ইন্টারভিউটা কি অনলাইনে হবে নাকি সরাসরি?'],
+ ['intv0','Ich <b>bestätige</b> hiermit den Termin.','আমি এতদ্বারা সময়টা নিশ্চিত করছি।'],
+ ['intv0','<b>An wen</b> darf ich mich am Empfang <b>wenden</b>?','রিসেপশনে কার খোঁজ করব?'],
+ ['intvS','Guten Tag, ich <b>habe</b> um zehn Uhr <b>einen Termin</b> mit Frau Müller.','শুভ দিন, দশটায় ফ্রাউ ম্যুলারের সাথে আমার অ্যাপয়েন্টমেন্ট আছে।'],
+ ['intvS','Danke, ich habe gut <b>hergefunden</b>.','ধন্যবাদ, আসতে কোনো সমস্যা হয়নি।'],
+ ['intvS','Die Anreise war ganz <b>unkompliziert</b>.','আসাটা বেশ সহজ ছিল।'],
+ ['intvS','Ein Glas Wasser <b>wäre nett</b>, danke.','এক গ্লাস পানি হলে ভালো হয়, ধন্যবাদ।'],
+ ['intvS','<b>Freut mich</b>, Sie <b>kennenzulernen</b>.','আপনার সাথে পরিচিত হয়ে ভালো লাগল।'],
+ ['intvS','Vielen Dank, dass Sie <b>sich Zeit nehmen</b>.','সময় দেওয়ার জন্য ধন্যবাদ।'],
+ ['intvP','Ich war <b>verantwortlich für</b> das Backend.','আমি ব্যাকএন্ডের দায়িত্বে ছিলাম।'],
+ ['intvP','Ich habe ein Team von fünf Leuten <b>geleitet</b>.','আমি পাঁচজনের একটা টিম লিড করেছি।'],
+ ['intvP','Wir haben die Ladezeit <b>um</b> 40 Prozent <b>verbessert</b>.','আমরা লোডিং টাইম ৪০ শতাংশ উন্নত করেছি।'],
+ ['intvP','<b>Dabei habe ich</b> viel über CI/CD <b>gelernt</b>.','এতে আমি CI/CD সম্পর্কে অনেক শিখেছি।'],
+ ['intvP','<b>Ein Beispiel dafür ist</b> …','এর একটা উদাহরণ হলো …'],
+ ['intvP','Das Projekt haben wir erfolgreich <b>abgeschlossen</b>.','প্রজেক্টটা আমরা সফলভাবে শেষ করেছি।'],
+ ['intvW','Ich suche eine neue <b>Herausforderung</b>.','আমি নতুন চ্যালেঞ্জ খুঁজছি।'],
+ ['intvW','Ich möchte mich fachlich <b>weiterentwickeln</b>.','আমি পেশাগতভাবে আরও এগোতে চাই।'],
+ ['intvW','Ihre Produkte <b>finde ich</b> sehr spannend.','আপনাদের প্রোডাক্টগুলো আমার খুব আকর্ষণীয় লাগে।'],
+ ['intvW','Die Stelle <b>passt gut zu</b> meinen Erfahrungen.','পদটা আমার অভিজ্ঞতার সাথে ভালো মানায়।'],
+ ['intvW','Mein Vertrag <b>läuft</b> im Juni <b>aus</b>.','আমার চুক্তি জুনে শেষ হচ্ছে।'],
+ ['intvW','Ich sehe hier <b>langfristige Perspektiven</b>.','এখানে আমি দীর্ঘমেয়াদি সম্ভাবনা দেখছি।'],
+ ['intvSW','<b>Zu meinen Stärken zählt</b> Teamfähigkeit.','আমার শক্তির মধ্যে আছে টিমওয়ার্ক।'],
+ ['intvSW','Ich behalte auch <b>unter Druck</b> einen kühlen Kopf.','চাপের মধ্যেও আমি মাথা ঠান্ডা রাখি।'],
+ ['intvSW','<b>Eine Schwäche von mir ist</b> Ungeduld — <b>daran arbeite ich</b>.','আমার একটা দুর্বলতা হলো অধৈর্য — এটা নিয়ে কাজ করছি।'],
+ ['intvSW','Ich <b>neige dazu</b>, zu viel selbst zu machen.','আমার প্রবণতা আছে সব নিজে করতে চাওয়ার।'],
+ ['intvSW','Feedback <b>nehme ich gern an</b>.','ফিডব্যাক আমি সাদরে গ্রহণ করি।'],
+ ['intvD','<b>Damit habe ich noch nicht gearbeitet</b>, aber ich lerne schnell.','এটা নিয়ে এখনো কাজ করিনি, তবে আমি দ্রুত শিখি।'],
+ ['intvD','<b>Da muss ich kurz überlegen.</b>','একটু ভেবে নিতে হবে।'],
+ ['intvD','Könnten Sie die Frage bitte <b>anders formulieren</b>?','প্রশ্নটা একটু অন্যভাবে বলবেন কি?'],
+ ['intvD','In dieser Zeit habe ich mich <b>um meine Familie gekümmert</b>.','ওই সময় আমি পরিবারের দেখাশোনা করেছি। (CV-Lücke)'],
+ ['intvD','Gute Frage — <b>spontan würde ich sagen, dass</b> …','ভালো প্রশ্ন — তাৎক্ষণিকভাবে বলব যে …'],
+ ['intvD','<b>Ich verstehe die Frage so:</b> …','প্রশ্নটা আমি এভাবে বুঝছি: …'],
+ ['intvG','Wie viele <b>Urlaubstage</b> sind vorgesehen?','কত দিন ছুটি ধরা আছে?'],
+ ['intvG','Gibt es die <b>Möglichkeit</b>, im Homeoffice <b>zu</b> arbeiten?','বাসা থেকে কাজ করার সুযোগ আছে কি?'],
+ ['intvG','Wie lange <b>dauert die Probezeit</b>?','প্রোবেশন কতদিনের?'],
+ ['intvG','Ist das Gehalt <b>verhandelbar</b>?','বেতন কি আলোচনাসাপেক্ষ?'],
+ ['intvG','Ich hätte <b>an</b> 60.000 Euro <b>gedacht</b>.','আমি ৬০ হাজার ইউরোর কথা ভেবেছিলাম।'],
+ ['intvG','Wird eine <b>Weiterbildung unterstützt</b>?','প্রশিক্ষণে কি সহায়তা দেওয়া হয়?'],
+ ['intvN','Wann darf ich <b>mit einer Rückmeldung rechnen</b>?','কবে উত্তর আশা করতে পারি?'],
+ ['intvN','Vielen Dank für das <b>angenehme Gespräch</b>.','সুন্দর আলাপের জন্য ধন্যবাদ।'],
+ ['intvN','Ich bin weiterhin sehr <b>an der Stelle interessiert</b>.','পদটিতে আমার আগ্রহ অটুট আছে।'],
+ ['intvN','Gerne <b>schicke ich Ihnen</b> weitere Unterlagen.','চাইলে আরও কাগজপত্র পাঠিয়ে দেব।'],
+ ['intvN','Für Rückfragen <b>stehe ich</b> jederzeit <b>zur Verfügung</b>.','কোনো প্রশ্ন থাকলে আমি সবসময় প্রস্তুত।'],
+ ['intvN','<b>Mit freundlichen Grüßen</b>','শুভেচ্ছান্তে (মেইলের শেষে)'],
+ ['tel1','Guten Tag, <b>hier spricht</b> Yasin Rahman.','শুভ দিন, ইয়াসিন রহমান বলছি।'],
+ ['tel1','Firma Weber, <b>Sie sprechen mit</b> Frau Klein.','ফার্মা ভেবার, আপনি ফ্রাউ ক্লাইনের সাথে কথা বলছেন। (অফিসে ফোন ধরার নিয়ম)'],
+ ['tel1','<b>Könnte ich bitte mit</b> Herrn Schmidt <b>sprechen</b>?','শ্মিট সাহেবের সাথে কথা বলতে পারি কি?'],
+ ['tel1','Ich <b>rufe wegen</b> meiner Bestellung <b>an</b>.','আমার অর্ডারের ব্যাপারে ফোন করছি।'],
+ ['tel1','<b>Worum geht es?</b> — <b>Es geht um</b> meine Rechnung.','কী বিষয়ে? — আমার বিলের ব্যাপারে।'],
+ ['tel1','Ich rufe <b>dich</b> morgen <b>an</b>. <i>(anrufen + Akk. — kein „zu"!)</i>','আমি আগামীকাল তোমাকে ফোন করব।'],
+ ['tel2','Einen Moment bitte, <b>ich verbinde Sie</b>.','এক মুহূর্ত, আমি সংযোগ করিয়ে দিচ্ছি।'],
+ ['tel2','<b>Bleiben Sie bitte dran.</b>','লাইনে থাকুন।'],
+ ['tel2','Herr Schmidt ist gerade <b>in einer Besprechung</b>.','শ্মিট সাহেব এখন মিটিংয়ে আছেন।'],
+ ['tel2','Er ist heute leider <b>nicht im Haus</b>.','উনি আজ অফিসে নেই।'],
+ ['tel2','<b>Wann ist er wieder erreichbar?</b>','উনাকে আবার কখন পাওয়া যাবে?'],
+ ['tel2','Versuchen Sie es <b>gegen 15 Uhr</b> noch einmal. <i>(gegen = ungefähr)</i>','বিকেল ৩টার দিকে আবার চেষ্টা করুন।'],
+ ['tel3','<b>Kann ich ihm etwas ausrichten?</b>','উনাকে কিছু জানিয়ে দেব কি?'],
+ ['tel3','Möchten Sie eine <b>Nachricht hinterlassen</b>?','কোনো বার্তা রেখে যেতে চান?'],
+ ['tel3','Könnten Sie ihm <b>ausrichten, dass</b> ich angerufen habe?','উনাকে জানাবেন যে আমি ফোন করেছিলাম?'],
+ ['tel3','Er <b>soll mich</b> bitte <b>zurückrufen</b>.','উনি যেন আমাকে ফোন ব্যাক করেন।'],
+ ['tel3','<b>Unter welcher Nummer</b> sind Sie <b>erreichbar</b>?','কোন নম্বরে আপনাকে পাওয়া যাবে?'],
+ ['tel3','Ich bin <b>unter</b> 0176 … <b>erreichbar</b>.','আমাকে ০১৭৬… নম্বরে পাওয়া যাবে।'],
+ ['tel4','Ich <b>verstehe Sie</b> leider sehr <b>schlecht</b>.','আপনাকে খুব খারাপ শোনা যাচ্ছে।'],
+ ['tel4','Die <b>Verbindung</b> ist schlecht.','সংযোগটা খারাপ।'],
+ ['tel4','Könnten Sie das bitte <b>wiederholen</b>?','আবার বলবেন কি?'],
+ ['tel4','Könnten Sie etwas <b>langsamer sprechen</b>?','একটু ধীরে বলবেন কি?'],
+ ['tel4','Könnten Sie das bitte <b>buchstabieren</b>? <i>(R wie Richard, A wie Anton …)</i>','বানান করে বলবেন কি?'],
+ ['tel4','Das Gespräch ist <b>abgebrochen</b>.','কলটা কেটে গেছে।'],
+ ['tel5','Ich möchte gern <b>einen Termin vereinbaren</b>.','আমি একটা অ্যাপয়েন্টমেন্ট ঠিক করতে চাই।'],
+ ['tel5','Sind Sie <b>gesetzlich oder privat versichert</b>?','আপনি কি সরকারি না বেসরকারি বিমায়?'],
+ ['tel5','Ich bin <b>gesetzlich versichert</b>.','আমি সরকারি বিমায় আছি।'],
+ ['tel5','Haben Sie auch <b>früher etwas frei</b>?','আরও আগে কোনো খালি সময় আছে কি?'],
+ ['tel5','Es ist ziemlich <b>dringend</b>.','এটা বেশ জরুরি।'],
+ ['tel5','<b>Bringen Sie</b> bitte Ihre Versichertenkarte <b>mit</b>.','আপনার বিমা কার্ড সাথে আনবেন।'],
+ ['tel6','Ich warte schon <b>seit</b> zwanzig Minuten <b>in der Warteschleife</b>.','আমি বিশ মিনিট ধরে হোল্ডে আছি।'],
+ ['tel6','Meine <b>Kundennummer</b> ist …','আমার কাস্টমার নম্বর হলো …'],
+ ['tel6','Ich habe <b>eine Frage zu</b> meinem Vertrag.','আমার চুক্তি নিয়ে একটা প্রশ্ন আছে।'],
+ ['tel6','<b>Mit wem spreche ich</b>, bitte?','আমি কার সাথে কথা বলছি?'],
+ ['tel6','Können Sie mir das <b>schriftlich bestätigen</b>?','এটা কি লিখিতভাবে নিশ্চিত করবেন?'],
+ ['tel6','Ich möchte meinen Vertrag <b>kündigen</b>.','আমি আমার চুক্তি বাতিল করতে চাই।'],
+ ['tel7','Gut, <b>dann machen wir das so</b>.','ঠিক আছে, তাহলে এভাবেই করি।'],
+ ['tel7','Ich <b>melde mich, sobald</b> ich mehr weiß.','আরও কিছু জানলেই আমি যোগাযোগ করব।'],
+ ['tel7','Vielen Dank <b>für Ihre Hilfe</b>.','আপনার সাহায্যের জন্য ধন্যবাদ।'],
+ ['tel7','Ich wünsche <b>Ihnen</b> noch <b>einen schönen Tag</b>.','আপনার দিনটি শুভ হোক।'],
+ ['tel7','<b>Auf Wiederhören!</b> <i>(am Telefon — nicht „Wiedersehen"!)</i>','ফোনে বিদায় — দেখা নয়, শোনা!'],
+ ['tel7','Danke, <b>gleichfalls</b>!','ধন্যবাদ, আপনারও!'],
+];
+
+/* Drill items: [id, block, before, answer, after, distractors[], kasus, extra] */
+const DRILLS = [
+ ['d1','dativ','Ich helfe','meinem','Freund.',['meinen','meiner','mein'],'D','helfen + Dat. · আমি আমার বন্ধুকে সাহায্য করি।'],
+ ['d2','dativ','Ich danke','meiner','Lehrerin.',['meine','meinem','meinen'],'D','danken + Dat. · শিক্ষিকাকে ধন্যবাদ জানাই।'],
+ ['d3','dativ','Ich glaube','dir','nicht.',['dich','du','dein'],'D','glauben + Dat. (Person) · তোমাকে বিশ্বাস করি না।'],
+ ['d4','dativ','Ich antworte','dem','Kunden morgen.',['den','der','das'],'D','antworten + Dat. · গ্রাহককে উত্তর দেব।'],
+ ['d5','dativ','Das Auto gehört','meinem','Bruder.',['meinen','meiner','meines'],'D','gehören + Dat. · গাড়িটা আমার ভাইয়ের।'],
+ ['d6','dativ','Ich gratuliere','dir','zum Geburtstag.',['dich','für dich','dein'],'D','gratulieren + Dat. · অভিনন্দন জানাই।'],
+ ['d7','dativ','Folgen Sie','mir','bitte.',['mich','ich','mein'],'D','folgen + Dat. · আমাকে অনুসরণ করুন।'],
+ ['d8','dativ','Das Handy fehlt','mir','sehr.',['mich','ich','für mich'],'D','fehlen + Dat. · অভাব অনুভব করছি।'],
+ ['m1','mir','','Mir','gefällt diese Stadt.',['Ich','Mich','Mein'],'D','gefallen: ব্যক্তি Dativ-এ, জিনিসটা Subjekt।'],
+ ['m2','mir','','Mir','schmeckt das Essen hier.',['Ich','Mich','Meins'],'D','schmecken + Dat. · খাবার ভালো লাগে।'],
+ ['m3','mir','','Mir','tut der Kopf weh.',['Ich','Mich','Mein'],'D','wehtun + Dat. · মাথা ব্যথা করছে।'],
+ ['m4','mir','','Mir','ist kalt.',['Ich','Mich','Meine'],'D','„Ich bin kalt" ≠ ঠান্ডা লাগা!'],
+ ['m5','mir','','Mir','fällt nichts ein.',['Ich','Mich','Meinem'],'D','einfallen + Dat. · মাথায় কিছু আসছে না।'],
+ ['a1','alltag','Ich','hätte','gern einen Kaffee.',['habe','hatte','wäre'],'N','ভদ্রভাবে অর্ডার করা।'],
+ ['a2','alltag','Es','gibt','hier viele Restaurants.',['ist','sind','hat'],'A','es gibt + Akk. · এখানে অনেক রেস্তোরাঁ আছে।'],
+ ['a3','alltag','Ich muss noch','einkaufen','.',['einkaufe','kaufe ein','eingekauft'],'N','Modalverb-Klammer: Infinitiv am Ende।'],
+ ['a4','alltag','Kannst du','mir','kurz helfen?',['mich','ich','mein'],'D','helfen + Dat.'],
+ ['a5','alltag','Ich bin gerade dabei, Deutsch','zu','lernen.',['für','um','—'],'N','dabei sein, … zu + Infinitiv।'],
+ ['a6','alltag','Ich habe keine Lust','auf','Meetings.',['für','zu','über'],'A','Lust auf + Akk.'],
+ ['a7','alltag','Ich freue mich','auf','das Wochenende.',['über','für','an'],'A','auf = অপেক্ষায় থাকা · über = যা ঘটে গেছে।'],
+ ['a8','alltag','Wie wäre es','mit','einem Spaziergang?',['für','von','über'],'D','Vorschlag: mit + Dat.'],
+ ['a9','alltag','Es kommt darauf','an',', ob es regnet.',['aus','ab','auf'],'N','ankommen auf = নির্ভর করা।'],
+ ['a10','alltag','Ich habe','vor',', nach Berlin zu fahren.',['auf','für','an'],'N','vorhaben = পরিকল্পনা থাকা।'],
+ ['o1','meinung','Ich finde,','dass','das eine gute Idee ist.',['ob','weil','wenn'],'N','Meinung + Nebensatz — Verb am Ende।'],
+ ['o2','meinung','Meiner Meinung','nach','ist das zu teuer.',['für','von','zu'],'N','Danach: Verb an Position 2!'],
+ ['o3','meinung','Ich halte das','für','falsch.',['von','als','auf'],'A','halten für + Akk. · halten von + Dat. = মত থাকা।'],
+ ['o4','meinung','Da bin ich nicht sicher,','ob','das stimmt.',['dass','wenn','was'],'N','প্রশ্নসূচক → ob।'],
+ ['h1','hoeflich','','Könnten','Sie mir sagen, wo der Bahnhof ist?',['Können','Konnten','Kannst'],'N','Konjunktiv II = বেশি ভদ্র।'],
+ ['h2','hoeflich','Wäre es möglich, den Termin','zu','verschieben?',['für','um','—'],'N','möglich, … zu + Infinitiv।'],
+ ['h3','hoeflich','','Würden','Sie bitte das Fenster öffnen?',['Werden','Wurden','Willst'],'N','ভদ্র অনুরোধ।'],
+ ['h4','hoeflich','','Dürfte','ich kurz etwas fragen?',['Darf','Durfte','Muss'],'N','সবচেয়ে ভদ্র রূপ।'],
+ ['p1','perfekt','Ich habe gestern lange','gearbeitet','.',['arbeiten','gearbeitet haben','arbeitete'],'N','Perfekt mit haben।'],
+ ['p2','perfekt','Ich','bin','um acht Uhr aufgestanden.',['habe','war','hatte'],'N','Zustandswechsel → sein।'],
+ ['p3','perfekt','Wir','sind','nach Dresden gefahren.',['haben','waren','hatten'],'N','Bewegung → sein।'],
+ ['p4','perfekt','Ich habe das leider','vergessen','.',['gevergessen','vergaß','vergisst'],'N','ver- Verben: Partizip ohne ge-।'],
+ ['p5','perfekt','Das habe ich nicht','verstanden','.',['geverstanden','verstehen','verstand'],'N','verstehen → verstanden।'],
+ ['k1','komposita','der Geburtstag + das Geschenk =','das','Geburtstagsgeschenk',['der','die','—'],'N','Genus কখনোই প্রথম শব্দ থেকে নয় — শেষ শব্দ থেকে।'],
+ ['k2','komposita','die Arbeit + der Platz = der Arbeit','s','platz',['n','en','—'],'N','Fuge -s- nach -t/-ung/-heit/-keit।'],
+ ['k3','komposita','die Woche + das Ende = das Woche','n','ende',['s','—','en'],'N','Fuge -n- nach femininem -e।'],
+ ['k4','komposita','die Hand + der Schuh =','der','Handschuh',['die','das','—'],'N','শেষ শব্দ der Schuh → der।'],
+ ['k5','komposita','der Zug + die Verspätung =','die','Zugverspätung',['der','das','—'],'N','শেষ শব্দ die Verspätung → die।'],
+ ['n1','konnekt','Ich lerne Deutsch,','weil','ich hier arbeite.',['denn','deshalb','dass'],'N','weil → Verb ans Ende। কারণ বোঝায়।'],
+ ['n2','konnekt','','Obwohl','es regnet, gehen wir spazieren.',['Deshalb','Trotzdem','Wenn'],'N','obwohl = যদিও (Nebensatz, Verb am Ende)।'],
+ ['n3','konnekt','Es ist teuer,','deshalb','kaufe ich es nicht.',['weil','obwohl','dass'],'N','deshalb = তাই — danach kommt sofort das Verb!'],
+ ['n4','konnekt','Es regnet,','trotzdem','gehen wir raus.',['deshalb','weil','obwohl'],'N','trotzdem = তবুও (Hauptsatz, Verb direkt danach)।'],
+ ['n5','konnekt','','Als','ich klein war, habe ich in Dhaka gewohnt.',['Wenn','Wann','Ob'],'N','als = অতীতের একবারের ঘটনা · wenn = বারবার / ভবিষ্যৎ।'],
+ ['n6','konnekt','Ich lerne Deutsch,','um','besser zu arbeiten.',['für','damit','zu'],'N','um … zu = উদ্দেশ্য (একই Subjekt)।'],
+ ['n7','konnekt','Ich bleibe zu Hause, weil ich krank','bin','.',['ist','sein','war'],'N','weil-Satz: konjugiertes Verb ganz am Ende।'],
+ ['r1','reaktion','Jemand erzählt etwas Überraschendes. Du: „','Echt','?"',['Genau','Stimmt','Ach so'],'N','অবাক হলে: Echt? / Wirklich?'],
+ ['r2','reaktion','Du weißt die Antwort nicht: „Keine','Ahnung','."',['Idee','Meinung','Frage'],'N','Keine Ahnung = কোনো ধারণা নেই।'],
+ ['r3','reaktion','„Kommst du morgen?" — „Das kommt darauf','an','."',['ab','aus','auf'],'N','ankommen auf = নির্ভর করা।'],
+ ['r4','reaktion','Du hast etwas nicht verstanden: „Wie','bitte','?"',['was','geht\u2019s','immer'],'N','Wie bitte? = ভদ্রভাবে „আবার বলুন"।'],
+ ['r5','reaktion','Jemand entschuldigt sich. Du: „Das macht','nichts','."',['nicht','kein','etwas'],'N','Das macht nichts = সমস্যা নেই।'],
+ ['r6','reaktion','Jetzt verstehst du es: „Ach','so','!"',['ja','nein','doch'],'N','Ach so! = ও আচ্ছা, এখন বুঝলাম।'],
+ ['v1','vergleich','Der Zug ist schneller','als','das Auto.',['wie','wenn','dann'],'N','Komparativ + als = চেয়ে।'],
+ ['v2','vergleich','Chemnitz ist nicht so groß','wie','Berlin.',['als','dass','so'],'N','so + Grundform + wie = মতো।'],
+ ['v3','vergleich','Je mehr ich übe,','desto','besser spreche ich.',['dann','so','als'],'N','je … desto = যত … তত।'],
+ ['v4','vergleich','Es wird immer','kälter','.',['kalt','am kältesten','kälteste'],'N','immer + Komparativ = দিন দিন আরও …।'],
+ ['v5','vergleich','','Am','liebsten trinke ich Tee.',['Der','Das','Zum'],'N','am liebsten = সবচেয়ে পছন্দ।'],
+ ['z1','zukunft','Morgen','fahre','ich nach Berlin.',['fuhr','gefahren','werde'],'N','Zeitwort + Präsens = die normale Zukunft im Deutschen।'],
+ ['z2','zukunft','Ich','werde','nächstes Jahr B2 machen.',['will','würde','wird'],'N','werden + Infinitiv = Futur (Plan/Versprechen)।'],
+ ['z3','zukunft','Ich bin','gleich','fertig.',['neulich','vorhin','gestern'],'N','gleich = এক্ষুনি (ভবিষ্যৎ) · vorhin/neulich = অতীত।'],
+ ['z4','zukunft','Mal','sehen',', was passiert.',['sehe','gesehen','sieht'],'N','Mal sehen = দেখা যাক (feste Wendung)।'],
+ ['z5','zukunft','Es','wird','bestimmt regnen.',['wurde','werde','ist'],'N','werden = অনুমানও বোঝায় (নিশ্চয়ই হবে)।'],
+ ['pa1','passiv','Das Haus','wird','gerade renoviert.',['ist','hat','werden'],'N','Vorgangspassiv: wird + Partizip II — কাজটা চলছে।'],
+ ['pa2','passiv','Die Rechnung','wurde','schon bezahlt.',['wird','war','hat'],'N','Passiv Präteritum: wurde + Partizip II।'],
+ ['pa3','passiv','Hier wird Deutsch','gesprochen','.',['sprechen','spricht','zu sprechen'],'N','Partizip II ans Ende।'],
+ ['pa4','passiv','Das muss noch gemacht','werden','.',['wird','worden','sein'],'N','Modalverb + Partizip II + werden।'],
+ ['pa5','passiv','','Man','kann das online bestellen.',['Mann','Wir','Es'],'N','man (ছোট হাতের!) = সাধারণ মানুষ — Passiv-এর কথ্য বিকল্প।'],
+ ['re1','relativ','Der Kollege,','der','neben mir sitzt, kommt aus Indien.',['den','dem','das'],'N','Relativpronomen = Genus vom Bezugswort, Kasus vom Nebensatz।'],
+ ['re2','relativ','Das Buch,','das','ich gerade lese, ist spannend.',['der','den','was'],'N','das Buch → das (Akk. Neutrum = Nominativ-Form)।'],
+ ['re3','relativ','Der Film,','den','du empfohlen hast, war super.',['der','dem','das'],'A','empfehlen + Akk. im Nebensatz → den!'],
+ ['re4','relativ','Die Stadt, in','der','ich wohne, ist ruhig.',['die','dem','das'],'D','wohnen in + Dat. → in der।'],
+ ['re5','relativ','Alles,','was','ich brauche, ist Zeit.',['das','dass','wie'],'N','alles / etwas / nichts → immer was।'],
+ ['w1','wunsch','Wenn ich Zeit','hätte',', würde ich mehr lesen.',['habe','hatte','haben'],'N','Irreal: hätte (Konj. II) — বাস্তবে সময় নেই।'],
+ ['w2','wunsch','Ich wünschte, es','wäre','schon Freitag.',['war','ist','würde'],'N','sein → wäre।'],
+ ['w3','wunsch','An deiner Stelle','würde','ich warten.',['werde','wurde','will'],'N','পরামর্শ দেওয়ার সবচেয়ে ভদ্র রূপ।'],
+ ['w4','wunsch','Ich','hätte','fast den Bus verpasst.',['habe','hatte','wäre'],'N','fast + Konj. II = প্রায় হয়েই যাচ্ছিল (কিন্তু হয়নি)।'],
+ ['w5','wunsch','Sehr höflich fragen: „','Hättest','du morgen Zeit?"',['Hattest','Würdest','Wärst'],'N','Konj. II macht die Frage weicher als „Hast du"।'],
+ ['we1','wechsel','Ich lege das Handy auf','den','Tisch.',['dem','der','das'],'A','Wohin? (Bewegung) → Akk. — Kasus von der Situation, nicht vom Verb!'],
+ ['we2','wechsel','Das Handy liegt auf','dem','Tisch.',['den','der','des'],'D','Wo? (Position) → Dat.'],
+ ['we3','wechsel','Ich gehe in','die','Küche.',['der','dem','den'],'A','Wohin? → Akk. (die Küche bleibt die)।'],
+ ['we4','wechsel','Ich bin in','der','Küche.',['die','dem','das'],'D','Wo? → Dat. (die → der)।'],
+ ['we5','wechsel','Das Bild hängt an','der','Wand.',['die','den','dem'],'D','hängen (Position) → Wo? → Dat.'],
+ ['t1','termine','Passt es Ihnen','am','Montag um 10 Uhr?',['im','um','an'],'N','am + Tag/Datum · um + Uhrzeit · im + Monat।'],
+ ['t2','termine','Der Kurs beginnt','um','neun Uhr.',['am','im','an'],'N','um + Uhrzeit।'],
+ ['t3','termine','Ich bin','seit','zwei Jahren in Deutschland.',['vor','für','ab'],'N','seit + Präsens! (ইংরেজির মতো Perfekt নয়)।'],
+ ['t4','termine','','Im','Winter fahre ich nach Bangladesch.',['Am','Um','Beim'],'N','im + Monat/Jahreszeit।'],
+ ['t5','termine','Es','dauert','ungefähr eine Stunde.',['nimmt','braucht','kostet'],'N','সময় লাগা = dauern („nehmen" ইংরেজি ফাঁদ)।'],
+ ['ar1','arbeit','Ich melde','mich','morgen bei Ihnen.',['mir','sich','ihn'],'A','sich melden bei = যোগাযোগ করা।'],
+ ['ar2','arbeit','Können wir das kurz','besprechen','?',['sprechen','versprechen','ansprechen'],'N','besprechen = আলোচনা করা (kein „über" nötig)।'],
+ ['ar3','arbeit','Das kläre ich','bis','Freitag.',['zu','für','nach'],'N','bis = Deadline (…-এর মধ্যে)।'],
+ ['ar4','arbeit','Vielen Dank im','Voraus','!',['Vorher','Anfang','Vorne'],'N','im Voraus = অগ্রিম — E-Mail-Standard।'],
+ ['ar5','arbeit','Ich bin gerade in','einem','Meeting.',['einen','eine','ein'],'D','Wo? → Dat. (das Meeting → einem)।'],
+ ['pr1','probleme','Ich habe ein Problem','mit','der Heizung.',['über','von','an'],'D','ein Problem mit + Dat.'],
+ ['pr2','probleme','Ich möchte das gern','umtauschen','.',['austauschen','vertauschen','abtauschen'],'N','দোকানে ফেরত/বদল = umtauschen।'],
+ ['pr3','probleme','Bis','wann','können Sie das reparieren?',['wenn','als','wie'],'N','Bis wann? = কবের মধ্যে? (Deadline-Frage)।'],
+ ['pr4','probleme','Könnten Sie mir','dabei','helfen?',['damit','darauf','dazu'],'N','helfen bei → dabei।'],
+ ['pr5','probleme','Die Heizung ist','kaputt','.',['kaputte','schlimm','falsch'],'N','kaputt = নষ্ট — জার্মানির সবচেয়ে দরকারি শব্দ।'],
+ ['i1','intv1','Ich arbeite','seit','drei Jahren als Entwickler.',['vor','für','ab'],'N','seit + Präsens — Interview-Klassiker, নিখুঁত করতে হবে।'],
+ ['i2','intv1','Ich habe Erfahrung','mit','Python und React.',['auf','für','von'],'D','Erfahrung mit + Dat. (Tools/Technologien)।'],
+ ['i3','intv1','Ich interessiere mich','für','diese Stelle.',['auf','an','über'],'A','sich interessieren für + Akk. — aus deiner Verbrektion-Liste!'],
+ ['i4','intv1','Meine Stärke ist,','dass','ich schnell lerne.',['ob','weil','was'],'N','dass-Satz: Verb ans Ende।'],
+ ['i5','intv1','Ich arbeite gern','im','Team.',['am','beim','zum'],'D','im Team = in + dem।'],
+ ['i6','intv1','Zu meinen Aufgaben','gehört','das Testen.',['gehören','hört','geht'],'N','Subjekt ist „das Testen" (Singular!) — gehört।'],
+ ['j1','intv2','Ich habe mich','bei','Ihnen beworben.',['um','an','für'],'D','bewerben bei = কোম্পানি · um = পদ — dein Verwechslungs-Paar!'],
+ ['j2','intv2','Ich habe mich','um','diese Stelle beworben.',['bei','für','gegen'],'A','sich bewerben um + Akk. = পদের জন্য।'],
+ ['j3','intv2','Wie sieht ein typischer Arbeitstag','aus','?',['an','ab','auf'],'N','aussehen — trennbares Verb, Präfix ans Ende।'],
+ ['j4','intv2','Meine Gehaltsvorstellung','liegt','bei 55.000 Euro.',['legt','steht','sitzt'],'N','liegen bei = হওয়া/দাঁড়ানো (সংখ্যার ক্ষেত্রে)।'],
+ ['j5','intv2','Ich freue mich','auf','Ihre Rückmeldung.',['über','für','an'],'A','auf = ভবিষ্যতের অপেক্ষা — চিঠি/ইমেলের শেষ বাক্য।'],
+ ['j6','intv2','Vielen Dank für die Einladung','zum','Gespräch.',['für','beim','am'],'D','Einladung zu + Dat. → zum।'],
+ ['e1','intv0','Der Termin am Dienstag','passt','mir gut.',['passiert','klappt','geht'],'N','passen + Dat. = সুবিধাজনক হওয়া।'],
+ ['e2','intv0','Findet das Gespräch online','statt','?',['an','aus','auf'],'N','stattfinden — trennbar, Präfix ans Ende।'],
+ ['e3','intv0','Könnten wir das Gespräch','auf','Donnerstag verschieben?',['an','zu','für'],'A','verschieben auf + Akk. — deine Verbrektion-Liste!'],
+ ['e4','intv0','Ich','bestätige','hiermit den Termin.',['bestehe','bestelle','bediene'],'N','bestätigen = নিশ্চিত করা (bestellen = অর্ডার করা!)।'],
+ ['e5','intv0','An','wen','darf ich mich am Empfang wenden?',['wem','wer','was'],'A','sich wenden an + Akk. → wen।'],
+ ['s1','intvS','Guten Tag, ich','habe','um zehn Uhr einen Termin.',['bin','mache','gehe'],'N','einen Termin haben — nicht „machen" in dieser Situation।'],
+ ['s2','intvS','Danke, ich habe gut','hergefunden','.',['gefunden','hergekommen','herbekommen'],'N','herfinden = পথ খুঁজে পাওয়া — Standardantwort auf „Haben Sie gut hergefunden?"'],
+ ['s3','intvS','Ein Glas Wasser','wäre','nett, danke.',['war','würde','hätte'],'N','Konj. II = ভদ্রভাবে গ্রহণ করা।'],
+ ['s4','intvS','Freut','mich',', Sie kennenzulernen.',['mir','ich','uns'],'A','Es freut mich (Akk.) — feste Begrüßungsformel।'],
+ ['s5','intvS','Vielen Dank, dass Sie','sich','Zeit nehmen.',['Ihnen','sie','uns'],'N','sich Zeit nehmen = সময় বের করা।'],
+ ['q1','intvP','Ich war verantwortlich','für','das Backend.',['von','über','mit'],'A','verantwortlich für + Akk. — aus deiner Adjektiv-Rektion!'],
+ ['q2','intvP','Ich habe ein Team von fünf Leuten','geleitet','.',['geleistet','gelitten','geladen'],'N','leiten/leisten/leiden — drei falsche Freunde! leiten = নেতৃত্ব দেওয়া।'],
+ ['q3','intvP','Die Ladezeit ist jetzt 40 % kürzer: „Wir haben sie','um','40 % verbessert."',['auf','für','bis'],'N','um = পার্থক্য (by) · auf = চূড়ান্ত মান (to)।'],
+ ['q4','intvP','Das Projekt haben wir erfolgreich','abgeschlossen','.',['beschlossen','verschlossen','angeschlossen'],'N','ab- = শেষ করা · be- = সিদ্ধান্ত · ver- = তালা দেওয়া · an- = সংযুক্ত করা।'],
+ ['q5','intvP','Dabei habe ich viel','über','CI/CD gelernt.',['an','für','gegen'],'N','lernen über + Thema।'],
+ ['x1','intvW','Ich suche eine neue','Herausforderung','.',['Aufforderung','Anforderung','Ausforderung'],'N','Herausforderung = চ্যালেঞ্জ · Anforderung = requirement · Aufforderung = আহ্বান।'],
+ ['x2','intvW','Ich möchte','mich','fachlich weiterentwickeln.',['mir','sich','uns'],'A','sich weiterentwickeln — reflexiv mit Akk.'],
+ ['x3','intvW','Die Stelle passt gut','zu','meinen Erfahrungen.',['mit','für','an'],'D','passen zu + Dat. — deine Verbrektion-Liste!'],
+ ['x4','intvW','Mein Vertrag läuft im Juni','aus','.',['an','auf','um'],'N','auslaufen = মেয়াদ শেষ হওয়া।'],
+ ['x5','intvW','Ihre Produkte','finde','ich sehr spannend.',['halte','denke','meine'],'N','finden + Adjektiv (halten braucht „für")।'],
+ ['y1','intvSW','Zu meinen Stärken','zählt','Teamfähigkeit.',['zählen','zahlt','gezählt'],'N','Subjekt „Teamfähigkeit" (Singular) · zahlen = টাকা দেওয়া!'],
+ ['y2','intvSW','Ich behalte auch unter','Druck','einen kühlen Kopf.',['Drücken','Drang','Zug'],'N','unter Druck = চাপের মধ্যে।'],
+ ['y3','intvSW','Ich neige','dazu',', zu viel selbst zu machen.',['dafür','daran','damit'],'N','neigen zu → dazu।'],
+ ['y4','intvSW','Feedback nehme ich gern','an','.',['auf','ab','aus'],'N','annehmen = গ্রহণ করা।'],
+ ['y5','intvSW','Eine Schwäche von mir ist Ungeduld —','daran','arbeite ich.',['damit','dafür','darauf'],'D','arbeiten an + Dat. → daran — deine Verbrektion-Liste!'],
+ ['f1','intvD','','Damit','habe ich noch nicht gearbeitet, aber ich lerne schnell.',['Daran','Davon','Dazu'],'N','arbeiten mit → damit — সৎ উত্তরের সেরা কাঠামো।'],
+ ['f2','intvD','Da muss ich kurz','überlegen','.',['verlegen','unterlegen','auslegen'],'N','überlegen = ভাবা — সময় নেওয়ার ভদ্র উপায়।'],
+ ['f3','intvD','In dieser Zeit habe ich mich','um','meine Familie gekümmert.',['für','an','über'],'A','sich kümmern um + Akk. — deine Verbrektion-Liste! (CV-Lücke erklären)'],
+ ['f4','intvD','Gute Frage — spontan','würde','ich sagen, dass …',['werde','wurde','will'],'N','würde = অনুমানের নরম সুর।'],
+ ['f5','intvD','Könnten Sie die Frage bitte anders','formulieren','?',['formen','formatieren','informieren'],'N','formulieren = ভাষায় প্রকাশ করা।'],
+ ['g1','intvG','Gibt es die Möglichkeit, im Homeoffice','zu','arbeiten?',['für','um','—'],'N','die Möglichkeit, … zu + Infinitiv।'],
+ ['g2','intvG','Wie lange','dauert','die Probezeit?',['nimmt','braucht','kostet'],'N','dauern = সময় লাগা। Probezeit meist 6 Monate।'],
+ ['g3','intvG','Ist das Gehalt','verhandelbar','?',['verhandelt','handelbar','behandelbar'],'N','-bar = যোগ্য: verhandeln → verhandelbar।'],
+ ['g4','intvG','Ich hätte','an','60.000 Euro gedacht.',['auf','über','von'],'A','denken an + Akk. — deine Verbrektion-Liste! Weiche Gehaltsangabe।'],
+ ['g5','intvG','Wird eine Weiterbildung','unterstützt','?',['untersucht','unterschrieben','unterrichtet'],'N','unterstützen = সহায়তা করা (untersuchen = পরীক্ষা করা)।'],
+ ['u1','intvN','Wann darf ich','mit','einer Rückmeldung rechnen?',['auf','an','für'],'D','rechnen mit + Dat. — deine Verbrektion-Liste!'],
+ ['u2','intvN','Ich bin weiterhin sehr','an','der Stelle interessiert.',['für','auf','über'],'D','interessiert an + Dat. (Adjektiv!) ≠ sich interessieren für + Akk. (Verb) — der Klassiker!'],
+ ['u3','intvN','Für Rückfragen stehe ich jederzeit zur','Verfügung','.',['Verfügbarkeit','Vergütung','Verpflegung'],'N','zur Verfügung stehen — E-Mail-Standardformel।'],
+ ['u4','intvN','Mit freundlichen','Grüßen','',['Grüße','Gruße','Grußen'],'N','Dat. Plural: Grüßen — সবচেয়ে বেশি ভুল হওয়া মেইল-লাইন।'],
+ ['u5','intvN','Gerne','schicke','ich Ihnen weitere Unterlagen.',['schickt','geschickt','schicken'],'N','„Gerne" an Pos. 1 → Verb sofort danach (Inversion)।'],
+ ['b1','tel1','Guten Tag, hier','spricht','Yasin Rahman.',['spreche','gesprochen','sprich'],'N','„Hier spricht + Name" — feste Formel in der 3. Person।'],
+ ['b2','tel1','Könnte ich bitte','mit','Herrn Schmidt sprechen?',['zu','an','bei'],'D','sprechen mit + Dat.'],
+ ['b3','tel1','Ich rufe','wegen','meiner Bestellung an.',['weil','für','über'],'G','wegen + Gen. (gesprochen oft Dat.) — weil braucht einen ganzen Satz!'],
+ ['b4','tel1','Es geht','um','meine Rechnung.',['über','für','an'],'A','gehen um + Akk. — deine Verbrektion-Liste!'],
+ ['b5','tel1','Ich rufe','dich','morgen an.',['dir','du','dein'],'A','anrufen + Akk.! Kein „zu dir" — বাংলা/ইংরেজি ফাঁদ।'],
+ ['c1','tel2','Einen Moment, ich','verbinde','Sie.',['verbunden','binde','verbiete'],'N','verbinden = সংযোগ করা (verbieten = নিষেধ করা!)।'],
+ ['c2','tel2','Bleiben Sie bitte','dran','.',['daran','drin','dabei'],'N','dranbleiben = লাইনে থাকা (umgangssprachlich)।'],
+ ['c3','tel2','Wann ist er wieder','erreichbar','?',['erreicht','erreichlich','reichbar'],'N','-bar: erreichen → erreichbar = পাওয়া যায় এমন।'],
+ ['c4','tel2','Er ist heute leider nicht','im','Haus.',['zu','am','beim'],'D','nicht im Haus = অফিসে নেই (Bürodeutsch)।'],
+ ['c5','tel2','„Gegen 15 Uhr" bedeutet:','ungefähr','um 15 Uhr.',['genau','nach','vor'],'N','gegen + Uhrzeit = আনুমানিক।'],
+ ['tl1','tel3','Kann ich ihm etwas','ausrichten','?',['einrichten','anrichten','aufrichten'],'N','ausrichten = বার্তা পৌঁছে দেওয়া · einrichten = সাজানো · anrichten = ক্ষতি করা!'],
+ ['tl2','tel3','Er soll mich bitte','zurückrufen','.',['widerrufen','abrufen','aufrufen'],'N','zurückrufen = ফোন ব্যাক · widerrufen = প্রত্যাহার করা!'],
+ ['tl3','tel3','Möchten Sie eine Nachricht','hinterlassen','?',['verlassen','überlassen','entlassen'],'N','hinterlassen = রেখে যাওয়া · verlassen = ত্যাগ · entlassen = চাকরি থেকে বাদ!'],
+ ['tl4','tel3','','Unter','welcher Nummer sind Sie erreichbar?',['An','Auf','Mit'],'D','unter + Nummer — das deutsche Telefon-Idiom।'],
+ ['tl5','tel3','Könnten Sie ihm ausrichten,','dass','ich angerufen habe?',['ob','was','wenn'],'N','dass-Satz: Verb ans Ende।'],
+ ['l1','tel4','Könnten Sie das bitte','buchstabieren','?',['buchen','bestellen','beschreiben'],'N','buchstabieren = বানান করা · buchen = বুকিং দেওয়া!'],
+ ['l2','tel4','Die','Verbindung','ist schlecht.',['Bindung','Verbindlichkeit','Bündnis'],'N','Verbindung = সংযোগ · Bindung = বন্ধন।'],
+ ['l3','tel4','Könnten Sie etwas','langsamer','sprechen?',['langsam','am langsamsten','länger'],'N','etwas + Komparativ = একটু ধীরে।'],
+ ['l4','tel4','Das Gespräch ist','abgebrochen','.',['ausgebrochen','eingebrochen','zerbrochen'],'N','ab- কেটে যাওয়া · aus- ছড়িয়ে পড়া · ein- চুরি করতে ঢোকা!'],
+ ['l5','tel4','Sie sind kaum','zu','hören.',['für','um','beim'],'N','sein + zu + Infinitiv = শোনা যাচ্ছে না বললেই চলে।'],
+ ['v6','tel5','Ich möchte gern einen Termin','vereinbaren','.',['vereinen','verabschieden','veranstalten'],'N','vereinbaren = ঠিক করা · vereinen = একত্রিত করা।'],
+ ['v7','tel5','Sind Sie gesetzlich','versichert','?',['versorgt','gesichert','versichern'],'N','versichert = বিমাকৃত — erste Frage in jeder Arztpraxis।'],
+ ['v8','tel5','Es ist ziemlich','dringend','.',['drängend','gedrungen','drinnen'],'N','dringend = জরুরি — damit bekommst du frühere Termine।'],
+ ['v9','tel5','Bringen Sie Ihre Versichertenkarte','mit','.',['an','zu','bei'],'N','mitbringen — trennbar, Präfix ans Ende।'],
+ ['v10','tel5','Haben Sie auch früher etwas','frei','?',['freies','befreit','freiwillig'],'N','etwas frei haben = খালি সময় থাকা।'],
+ ['n8','tel6','Ich habe eine Frage','zu','meinem Vertrag.',['über','für','an'],'D','eine Frage zu + Dat. — Standard bei Hotlines।'],
+ ['n9','tel6','Ich warte schon','seit','zwanzig Minuten.',['vor','für','ab'],'N','seit + Präsens — schon wieder!'],
+ ['n10','tel6','','Mit','wem spreche ich, bitte?',['Zu','An','Bei'],'D','sprechen mit → Mit wem?'],
+ ['n11','tel6','Ich möchte meinen Vertrag','kündigen','.',['künden','verkünden','erkunden'],'N','kündigen = বাতিল করা · verkünden = ঘোষণা করা · erkunden = অন্বেষণ করা!'],
+ ['n12','tel6','Können Sie mir das','schriftlich','bestätigen?',['geschrieben','schreibend','schriftig'],'N','schriftlich = লিখিতভাবে — in Deutschland immer verlangen!'],
+ ['o5','tel7','Am Telefon sagt man: „Auf','Wiederhören','!"',['Wiedersehen','Wiederholen','Wiederkommen'],'N','Telefon = hören, nicht sehen! Wiedersehen nur von Angesicht zu Angesicht।'],
+ ['o6','tel7','Ich melde mich,','sobald','ich mehr weiß.',['solange','sofort','soweit'],'N','sobald = যেই মাত্র … তখনই।'],
+ ['o7','tel7','Ich wünsche','Ihnen','noch einen schönen Tag.',['Sie','Ihr','Ihre'],'D','wünschen + Dat. (Person) + Akk. (Sache)।'],
+ ['o8','tel7','Danke,','gleichfalls','!',['gleich','gleichzeitig','gleichmäßig'],'N','gleichfalls = আপনারও — Antwort auf gute Wünsche।'],
+ ['o9','tel7','Gut, dann','machen','wir das so.',['tun','stellen','legen'],'N','„Dann machen wir das so" = সিদ্ধান্ত চূড়ান্ত করার বাক্য।'],
+];
+
+/* Verwechslungen: [id, verbBase, prompt(en+bn), answer, options[{p,label}], kasus, note] */
+const CONFUSIONS = [
+ ['c1','bestehen','consist of · গঠিত হওয়া','aus',['aus','auf','in'],'D','bestehen aus +D · auf +D = জোর দেওয়া · in +D = নিহিত থাকা'],
+ ['c2','bestehen','insist on · জোর দেওয়া','auf',['aus','auf','in'],'D','bestehen auf + Dat.'],
+ ['c3','sich freuen','look forward to · অপেক্ষায় থাকা','auf',['auf','über'],'A','auf = ভবিষ্যৎ · über = যা ঘটে গেছে'],
+ ['c4','sich freuen','be glad about (past) · খুশি হওয়া','über',['auf','über'],'A','sich freuen über + Akk.'],
+ ['c5','leiden','suffer from an illness · রোগে ভোগা','an',['an','unter'],'D','leiden an +D = অসুখ · unter +D = পরিস্থিতি'],
+ ['c6','leiden','suffer under circumstances · পরিস্থিতিতে কষ্ট পাওয়া','unter',['an','unter'],'D','leiden unter + Dat.'],
+ ['c7','sorgen','take care of · দেখাশোনা করা','für',['für','um'],'A','sorgen für +A · sich sorgen um +A = দুশ্চিন্তা'],
+ ['c8','sich sorgen','worry about · দুশ্চিন্তা করা','um',['für','um'],'A','sich sorgen um + Akk.'],
+ ['c9','halten','consider to be · মনে করা','für',['für','von'],'A','halten für +A · von +D = মতামত থাকা'],
+ ['c10','halten','have an opinion of · মতামত থাকা','von',['für','von'],'D','Was hältst du von …? + Dat.'],
+ ['c11','kämpfen','fight for a goal · লক্ষ্যের জন্য লড়া','für',['für','gegen','um'],'A','für লক্ষ্য · gegen প্রতিপক্ষ · um পুরস্কার'],
+ ['c12','kämpfen','fight against an opponent · বিরুদ্ধে লড়া','gegen',['für','gegen','um'],'A','kämpfen gegen + Akk.'],
+ ['c13','kämpfen','fight for a prize · পুরস্কারের জন্য লড়া','um',['für','gegen','um'],'A','kämpfen um + Akk.'],
+ ['c14','schließen','conclude from · থেকে সিদ্ধান্তে আসা','aus',['aus','auf'],'D','schließen aus +D · auf +A = অনুমান করা'],
+ ['c15','sich bewerben','apply for a position · পদের জন্য আবেদন','um',['um','bei'],'A','um পদ · bei কোম্পানি'],
+ ['c16','sich bewerben','apply at a company · কোম্পানিতে আবেদন','bei',['um','bei'],'D','sich bewerben bei + Dat.'],
+ ['c17','sich richten','be addressed to · উদ্দেশে হওয়া','an',['an','nach'],'A','an +A = উদ্দেশে · nach +D = মেনে চলা'],
+ ['c18','sich richten','comply with · মেনে চলা','nach',['an','nach'],'D','sich richten nach + Dat.'],
+ ['c19','ankommen','depend on · নির্ভর করা','auf',['auf','in'],'A','ankommen auf +A · in = পৌঁছানো'],
+ ['c20','klagen','complain about · অভিযোগ করা','über',['über','gegen'],'A','über অভিযোগ · gegen = মামলা করা'],
+ ['c21','klagen','sue · মামলা করা','gegen',['über','gegen'],'A','klagen gegen + Akk.'],
+];
+
+/* ================= STATE (in-memory only) ================= */
+let state = { attempts:{}, history:[] };   // attempts[id]={t,c}
+let view='heute', drillQueue=[], drillIdx=0, drillBlock=null, confQueue=[], confIdx=0, sessionOK=0, sessionAll=0;
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function rec(id,ok){ const s=state.attempts[id]||{t:0,c:0}; s.t++; if(ok)s.c++; state.attempts[id]=s; sessionAll++; if(ok)sessionOK++; saveState(); }
+function blockStats(bid){ const items=DRILLS.filter(d=>d[1]===bid); let t=0,c=0,seen=0;
+  items.forEach(d=>{const s=state.attempts[d[0]]; if(s){seen++;t+=s.t;c+=s.c}});
+  return {n:items.length,seen,t,c}; }
+function chip(k){ const [cls,lbl]=CASE[k]; return k==='N'?'':`<span class="chip ${cls}">${lbl}</span>`; }
+
+/* ================= VIEWS ================= */
+function render(){ const m=$('#main');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===view));
+  if(view==='heute') m.innerHTML=vHeute();
+  else if(view==='drill') m.innerHTML=vDrill();
+  else if(view==='bloecke') m.innerHTML=vBloecke();
+  else if(view==='verwechs') m.innerHTML=vVerwechs();
+  else m.innerHTML=vFortschritt();
+  m.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',onAct));
+}
+function vHeute(){
+  const done=Object.keys(state.attempts).length, total=DRILLS.length;
+  const pct=Math.round(100*done/total);
+  const next=BLOCKS.find(b=>blockStats(b.id).seen<blockStats(b.id).n)||BLOCKS[0];
+  return `
+  <h2>Guten Tag, Yasin</h2>
+  <div class="card">
+    <span class="tagline">Heutiger Block</span>
+    <button class="schild" data-act="startdrill" data-block="${next.id}" style="margin-top:8px">
+      <h3>${next.name} ${chip(next.kasus)}</h3><p>${next.sub}</p><span class="pfeil">›</span>
+    </button>
+    <div class="btnrow">
+      <button class="btn primary" data-act="startdrill" data-block="">Alles drillen</button>
+      <button class="btn" data-act="go" data-view="verwechs">Verwechslungen üben</button>
+    </div>
+  </div>
+  <div class="card">
+    <span class="tagline">Abdeckung</span>
+    <div class="statrow" style="margin-top:6px"><div class="lbl"><span>${done} von ${total} Übungen berührt</span><span>${pct}%</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div></div>
+    ${sessionAll?`<p class="extra">Diese Sitzung: <b>${sessionOK}/${sessionAll}</b> richtig.</p>`:''}
+  </div>
+  <p class="notice">Fortschritt wird automatisch im Browser gespeichert (localStorage) — wie bei Rektion. Trotzdem regelmäßig unter <b>Fortschritt → Exportieren</b> sichern.</p>`;
+}
+function vBloecke(){
+  return `<h2>Blöcke</h2>`+BLOCKS.map(b=>{
+    const pats=PATTERNS.filter(p=>p[0]===b.id);
+    return `<div class="card">
+      <h3 style="font-variation-settings:'wdth' 82,'wght' 800">${b.name} ${chip(b.kasus)} <span class="pill">${pats.length} Muster</span></h3>
+      <p class="extra" style="margin-top:2px">${b.sub}</p>
+      ${pats.map(p=>`<div class="muster"><button class="say" data-act="say" data-say="${p[1].replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}" title="Anhören">♪</button><div class="de">${p[1]}</div><div class="bn">${p[2]}</div></div>`).join('')}
+      <div class="btnrow"><button class="btn primary" data-act="startdrill" data-block="${b.id}">Diesen Block drillen</button></div>
+    </div>`;}).join('')+
+    `<p class="notice">Dativ-Verben sind <b>Rektion</b> — der Kasus kommt vom Verb. Das ist ein anderes System als Wechselpräpositionen (auf den Tisch / auf dem Tisch).</p>`;
+}
+function vDrill(){
+  if(!drillQueue.length) return `<h2>Drill</h2><div class="card"><p>Wähle einen Block:</p><div class="btnrow">
+    ${BLOCKS.map(b=>`<button class="btn" data-act="startdrill" data-block="${b.id}">${b.name}</button>`).join('')}
+    <button class="btn primary" data-act="startdrill" data-block="">Alle gemischt</button></div></div>`;
+  if(drillIdx>=drillQueue.length){
+    const name=drillBlock?BLOCKS.find(b=>b.id===drillBlock).name:'Alle Blöcke';
+    return `<h2>Fertig</h2><div class="card"><p class="satz">✔ ${name} durchgespielt.</p>
+    <p class="extra">Diese Sitzung: <b>${sessionOK}/${sessionAll}</b> richtig.</p>
+    <div class="btnrow"><button class="btn primary" data-act="startdrill" data-block="${drillBlock||''}">Nochmal</button>
+    <button class="btn" data-act="go" data-view="bloecke">Zu den Blöcken</button></div></div>`;
+  }
+  const d=drillQueue[drillIdx];
+  const opts=shuffle([d[3],...d[5]]);
+  return `<h2>Drill · ${drillIdx+1}/${drillQueue.length}</h2>
+  <div class="card">
+    <span class="tagline">${BLOCKS.find(b=>b.id===d[1]).name}</span> ${chip(d[6])}
+    <p class="satz">${d[2]} <span class="luecke">______</span> ${d[4]}</p>
+    <div id="opts" style="margin-top:14px">
+      ${opts.map(o=>`<button class="opt" data-act="answer" data-val="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}
+    </div>
+    <div id="feedback"></div>
+  </div>`;
+}
+function vVerwechs(){
+  if(!confQueue.length) return `<h2>Verwechslungen</h2>
+  <div class="card"><p>Ein Verb, mehrere Präpositionen — <b>andere Bedeutung</b>. Das ist der schwerste Teil der Verbrektion.</p>
+  <div class="btnrow"><button class="btn primary" data-act="startconf">Training starten (${CONFUSIONS.length} Fragen)</button></div></div>`;
+  if(confIdx>=confQueue.length) return `<h2>Fertig</h2><div class="card"><p class="satz">✔ Verwechslungstraining beendet.</p>
+    <p class="extra">Diese Sitzung: <b>${sessionOK}/${sessionAll}</b> richtig.</p>
+    <div class="btnrow"><button class="btn primary" data-act="startconf">Nochmal</button></div></div>`;
+  const c=confQueue[confIdx];
+  return `<h2>Verwechslung · ${confIdx+1}/${confQueue.length}</h2>
+  <div class="card">
+    <span class="tagline">Welche Präposition?</span> ${chip(c[5])}
+    <p class="satz"><b>${c[1]}</b> <span class="luecke">___</span></p>
+    <p class="extra">= ${c[2]}</p>
+    <div id="opts" style="margin-top:14px">
+      ${shuffle(c[4]).map(o=>`<button class="opt" data-act="canswer" data-val="${o}">${o}</button>`).join('')}
+    </div>
+    <div id="feedback"></div>
+  </div>`;
+}
+function vFortschritt(){
+  return `<h2>Fortschritt</h2>`+BLOCKS.map(b=>{
+    const s=blockStats(b.id); const acc=s.t?Math.round(100*s.c/s.t):0;
+    return `<div class="statrow card" style="padding:12px 16px">
+      <div class="lbl"><span><b>${b.name}</b> — ${s.seen}/${s.n} berührt</span><span>${s.t?acc+'% richtig':'—'}</span></div>
+      <div class="bar"><i style="width:${s.n?Math.round(100*s.seen/s.n):0}%"></i></div></div>`;}).join('')+
+  `<div class="card"><span class="tagline">Fortschritt sichern</span>
+    <p class="extra">Der Fortschritt liegt im localStorage dieses Browsers — wie bei Rektion. Der Export ist deine einzige Sicherung; Import stellt sie wieder her.</p>
+    <div class="btnrow">
+      <button class="btn primary" data-act="export">Exportieren</button>
+      <button class="btn" data-act="import">Einfügen &amp; laden</button>
+    </div>
+    <textarea class="io" id="io" placeholder='Export erscheint hier / Import hier einfügen…' style="margin-top:10px"></textarea>
+    <div id="iomsg" class="extra"></div>
+  </div>`;
+}
+
+/* ================= ACTIONS ================= */
+function onAct(e){
+  const el=e.currentTarget, act=el.dataset.act;
+  if(act==='go'){view=el.dataset.view;render();}
+  else if(act==='startdrill'){
+    drillBlock=el.dataset.block||null;
+    drillQueue=shuffle(DRILLS.filter(d=>!drillBlock||d[1]===drillBlock));
+    drillIdx=0; view='drill'; render();
+  }
+  else if(act==='startconf'){confQueue=shuffle(CONFUSIONS);confIdx=0;view='verwechs';render();}
+  else if(act==='answer'||act==='canswer'){
+    const isConf=act==='canswer';
+    const item=isConf?confQueue[confIdx]:drillQueue[drillIdx];
+    const answer=item[3], extra=isConf?item[6]:item[7], id=item[0];
+    const ok=el.dataset.val===answer;
+    rec((isConf?'c_':'')+id,ok);
+    document.querySelectorAll('#opts .opt').forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.val===answer)b.classList.add('correct');
+      else if(b===el&&!ok)b.classList.add('wrong');
+    });
+    const full=(isConf?item[1]+' '+item[3]:(item[2]+' '+item[3]+' '+item[4])).replace(/"/g,'&quot;');
+    $('#feedback').innerHTML=`<p class="feed ${ok?'ok':'no'}">${ok?'Richtig.':'Nicht ganz — richtig ist: '+answer}</p><button class="say" data-act="say" data-say="${full}">♪ Anhören</button>
+      <p class="extra">${extra}</p>
+      <div class="btnrow"><button class="btn primary" data-act="${isConf?'nextconf':'next'}">Weiter →</button></div>`;
+    document.querySelectorAll('#feedback [data-act]').forEach(x=>x.addEventListener('click',onAct));
+  }
+  else if(act==='say'){ if('speechSynthesis' in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(el.dataset.say); u.lang='de-DE'; u.rate=.95; speechSynthesis.speak(u);} }
+  else if(act==='next'){drillIdx++;render();}
+  else if(act==='nextconf'){confIdx++;render();}
+  else if(act==='export'){$('#io').value=JSON.stringify(state);$('#io').select();$('#iomsg').textContent='Kopieren und lokal speichern (z. B. Notizen).';}
+  else if(act==='import'){
+    try{const s=JSON.parse($('#io').value); if(!s.attempts)throw 0; state=s; saveState(); $('#iomsg').textContent='Fortschritt geladen.'; render();}
+    catch{ $('#iomsg').textContent='Konnte den Text nicht lesen — bitte einen vorher exportierten Stand einfügen.'; }
+  }
+}
+document.querySelectorAll('nav .tab').forEach(t=>t.addEventListener('click',()=>{view=t.dataset.view;render();}));
+
+
+
+/* ================= PERSISTENZ (localStorage, wie Rektion) ================= */
+function saveState(){ try{ localStorage.setItem('muster-progress', JSON.stringify(state)); }catch(e){} }
+(function(){ try{ const s=JSON.parse(localStorage.getItem('muster-progress')); if(s&&s.attempts) state=s; }catch(e){} })();
+
+/* ================= TASTATUR ================= */
+document.addEventListener('keydown',e=>{
+  if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
+  const open=document.querySelectorAll('#opts .opt:not(:disabled)');
+  if(open.length){                                  /* offene Frage: 1-4 antworten */
+    const n=parseInt(e.key,10);
+    if(n>=1&&n<=open.length){ e.preventDefault(); open[n-1].click(); return; }
+  }
+  const weiter=document.querySelector('#feedback .btn');
+  if((e.key==='Enter'||e.key===' ')&&weiter){ e.preventDefault(); weiter.click(); return; }
+  if(e.key==='Escape'&&(view==='drill'||view==='verwechs')){ drillQueue=[]; confQueue=[]; view='bloecke'; render(); return; }
+  const tabs=['heute','drill','bloecke','verwechs','fortschritt'];
+  const n=parseInt(e.key,10);
+  if(!open.length&&n>=1&&n<=5){ view=tabs[n-1]; render(); }
+});
+
+/* ================= DEEP-LINK (#blockId startet den Drill) ================= */
+(function(){
+  const h=location.hash.replace('#','');
+  if(h&&BLOCKS.some(b=>b.id===h)){
+    drillBlock=h; drillQueue=shuffle(DRILLS.filter(d=>d[1]===h)); drillIdx=0; view='drill';
+  }
+})();
+render();
+
+</script>
+</body>
+</html>
